@@ -39,7 +39,7 @@ def add(c):
       "Die Fundamentalökonomie hält die Teile des Wirtschaftssystems für besonders wichtig und schützenswert, die auf die Deckung von Grundbedürfnissen zielen. Diese Bereiche wären besser gemeinwohlorientiert oder gemeinschaftlich zu organisieren.",
       [("s7", 23)])
     T("s-nwfs", "ek", "Nachhaltiger Wohlfahrtsstaat",
-      "Gough und Meadowcroft (2010) sehen drei Herausforderungen durch den Klimawandel: neue Risiken und Verteilungsprobleme; Konflikte zwischen klimaorientierten und traditionellen sozialpolitischen Zielen, also die Bekämpfung der „double injustice“; und dass das ökonomische Modell heutiger Wohlfahrtsstaaten eventuell nicht nachhaltig ist. Daraus folgt, dass der Wohlfahrtsstaat neu gedacht werden muss. "
+      "Die Folie nennt drei Herausforderungen durch den Klimawandel: neue Risiken und Verteilungsprobleme; Konflikte zwischen klimaorientierten und traditionellen sozialpolitischen Zielen, also die Bekämpfung der „double injustice“; und dass das ökonomische Modell heutiger Wohlfahrtsstaaten eventuell nicht nachhaltig ist. Daraus folgt, dass der Wohlfahrtsstaat neu gedacht werden muss. "
       "Sie beschreiben zwei Szenarien. Erstens Entkoppelung: Wirtschaftswachstum und CO2-Emissionen werden durch Technologien getrennt, der bestehende Wohlfahrtsstaat wird dekarbonisiert. "
       "Zweitens eine steady-state-economy, also eine innerhalb ökologischer Grenzen stabilisierte Wirtschaft, mit radikaler sozial-ökologischer Transformation (De-Growth) und einer Neudefinition von „Wohlfahrt“.",
       [("s7", 24), ("s8", 2)])
@@ -64,7 +64,7 @@ def add(c):
          [("Ziel: soziale Absicherung von Wirtschaftswachstum und Ressourcenverbrauch entkoppeln.", [("s7", 21)]),
           ("Grundbedürfnisse müssen gedeckt sein, ohne planetare Grenzen zu überschreiten.", [("s7", 22)]),
           ("Absicherung unabhängig von Wachstum und Arbeitszwang, Teilhabe unabhängig von Vermögen.", [("s7", 22)]),
-          ("Drei Herausforderungen nach Gough und Meadowcroft: neue Risiken, Zielkonflikte (double injustice), nicht nachhaltiges ökonomisches Modell.", [("s7", 24)]),
+          ("Drei Herausforderungen durch den Klimawandel: neue Risiken, Zielkonflikte (double injustice), nicht nachhaltiges ökonomisches Modell.", [("s7", 24)]),
           ("Zwei Szenarien: Entkoppelung und Dekarbonisierung durch Technologie, oder steady-state-economy mit De-Growth und neuem Wohlfahrtsbegriff.", [("s7", 24)]),
           ("Klimasozialpolitik: nicht nur Preise, sondern Daseinsvorsorge, sozial differenzierte Förderungen und Ordnungsrecht.", [("s7", 25)])], "ek")
 
@@ -104,7 +104,7 @@ def add(c):
     BUCKET("s-needs", [], "Human Need Theory oder Fundamentalökonomie?", ["Human Need Theory", "Fundamentalökonomie"],
            [("Grundbedürfnisse sind objektiv gegeben", 0), ("Konkrete Mittel zur Befriedigung sind diskussionswürdig", 0), ("Bereiche der Grundversorgung sind besonders schützenswert", 1), ("Diese Bereiche gemeinwohlorientiert organisieren", 1)],
            "Die Human Need Theory trennt objektive Bedürfnisse von den diskutierbaren Mitteln. Die Fundamentalökonomie schaut auf die Wirtschaftsbereiche, die Grundbedürfnisse decken, und will sie gemeinwohlorientiert oder gemeinschaftlich organisieren.", [("s7", 23)])
-    MULTI("s-nwfs", [12], "Welche drei Herausforderungen durch den Klimawandel nennen Gough und Meadowcroft?",
+    MULTI("s-nwfs", [12], "Welche drei Herausforderungen stellt der Klimawandel an den Wohlfahrtsstaat?",
           ["Neue Risiken und Verteilungsprobleme", "Konflikte zwischen klimaorientierten und traditionellen sozialpolitischen Zielen", "Das ökonomische Modell der Wohlfahrtsstaaten ist eventuell nicht nachhaltig"],
           ["Zu wenig Erwerbsarbeit für alle", "Zu hohe Steuern auf Vermögen"],
           "Aus den drei Herausforderungen folgt die Notwendigkeit, den Wohlfahrtsstaat neu zu denken. Der Zielkonflikt heißt auf der Folie Bekämpfung der „double injustice“.", [("s7", 24)])

@@ -301,6 +301,66 @@
    "pages": 26,
    "blank": [],
    "extra": false
+  },
+  "s9": {
+   "name": "SoPol Wiederholung (letzte Einheit)",
+   "pages": 33,
+   "blank": [],
+   "extra": false
+  },
+  "w1": {
+   "name": "SoPol E: Einheit I",
+   "pages": 6,
+   "blank": [],
+   "extra": false
+  },
+  "w2": {
+   "name": "SoPol E: Einheit II",
+   "pages": 14,
+   "blank": [],
+   "extra": false
+  },
+  "w3": {
+   "name": "SoPol E: Einheit III",
+   "pages": 11,
+   "blank": [],
+   "extra": false
+  },
+  "w4": {
+   "name": "SoPol E: Einheit IV",
+   "pages": 14,
+   "blank": [],
+   "extra": false
+  },
+  "w5": {
+   "name": "SoPol E: Einheit V",
+   "pages": 13,
+   "blank": [],
+   "extra": false
+  },
+  "w6": {
+   "name": "SoPol E: Einheit VI",
+   "pages": 12,
+   "blank": [],
+   "extra": false
+  },
+  "w7": {
+   "name": "SoPol E: Einheit VII",
+   "pages": 14,
+   "blank": [],
+   "extra": false
+  },
+  "w9": {
+   "name": "SoPol E: Einheit IX und X",
+   "pages": 26,
+   "blank": [],
+   "extra": false
+  },
+  "wp": {
+   "name": "SoPol E: Prüfungstexte (Zusammenfassung)",
+   "pages": 4,
+   "blank": [],
+   "extra": false
   }
  }
 }

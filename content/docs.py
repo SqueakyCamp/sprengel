@@ -25,6 +25,17 @@ DOCS = {
   "s6": ("WS26 SOPOL Einheit 6.pdf", "SoPol Einheit 6", False),
   "s7": ("WS26 SOPOL Einheit 7_aktualisiert.pdf", "SoPol Einheit 7: Klima", False),
   "s8": ("WS26 SOPOL Einheit 8.pdf", "SoPol Einheit 8: Gesundheit", False),
+  "s9": ("WS26 SOPOL letzte einheit.pdf", "SoPol Wiederholung (letzte Einheit)", False),
+  # Sozialpolitik Gruppe E (Norman Wagner), über other/Jakob am 29.11.2026. Einheit VIII fehlt in der Lieferung.
+  "w1": ("SOPOL_I - FINAL - Wagner Norman - WS 2026.pdf", "SoPol E: Einheit I", False),
+  "w2": ("SOPOL_II - FINAL - Wagner Norman - WS 2026.pdf", "SoPol E: Einheit II", False),
+  "w3": ("SOPOL_III - FINAL - Wagner Norman - WS 2026.pdf", "SoPol E: Einheit III", False),
+  "w4": ("SOPOL_IV - FINAL - Wagner Norman - WS 2026.pdf", "SoPol E: Einheit IV", False),
+  "w5": ("SOPOL_V - FINAL - Wagner Norman - WS 2026.pdf", "SoPol E: Einheit V", False),
+  "w6": ("SOPOL_VI - FINAL - Wagner Norman - WS 2026.pdf", "SoPol E: Einheit VI", False),
+  "w7": ("SOPOL_VII - FINAL - Wagner Norman - WS 2026.pdf", "SoPol E: Einheit VII", False),
+  "w9": ("SOPOL_IX_X - FINAL - Wagner Norman - WS 2026.pdf", "SoPol E: Einheit IX und X", False),
+  "wp": ("pruefungstexte_zusammenfassung.pdf", "SoPol E: Prüfungstexte (Zusammenfassung)", False),
   "zb": ("Bettinger 2010.pdf", "Zusatztext: Bettinger 2010", True),
   "zf": ("FALTER_20240612_SEITE_18.pdf", "Zusatztext: Falter 24/24", True),
   "zn": ("Nullmeier 2019 - Begründungen des Wohlfahrtsstaats.pdf", "Zusatztext: Nullmeier 2019", True),
@@ -79,7 +90,7 @@ FIG = {
 }
 FIG[("s4", 19)] = "59 20 8 16 48 60 84 57 51 25 23 5 37 40 68 41 31"
 # Gerechnete Werte aus den Fallbeispielen; stehen auf keiner Seite, sind aber geprueft: 1229,89-1050 und 1229,89+2*332,07; 40*30.
-DERIVED = {"179,89", "1.894,03", "1.200", "132,07", "1.494,03", "200"}  # dazu Fernlehre 9 D: 332,07-200 und 1229,89+2*132,07
+DERIVED = {"2,8", "179,89", "1.894,03", "1.200", "132,07", "1.494,03", "200"}  # dazu Fernlehre 9 D: 332,07-200 und 1229,89+2*132,07
 # ETHOS-Tabelle im Skriptum ist ein Bild (Seite 83): Woerter fuer die Pruefung abgeschrieben.
 FIG[("msk", 83)] = "Obdachlose Menschen öffentlichen Raum Verschlägen Brücken Notunterkünften Notschlafstellen Wärmestuben Wohnungsloseneinrichtungen Übergangswohnheime Asyle Herbergen Übergangswohnungen Frauenhäusern Frauenhäuser Einrichtungen MigrantInnen AsylwerberInnen Auffangstellen Quartiere ArbeitsmigrantInnen Institutionen entlassen Gefängnisse Strafanstalten Spitäler Heilanstalten Jugendheime Dauereinrichtungen Langzeitwohnheime ältere ambulante Wohnbetreuung Einzelwohnungen ungesicherten Wohnverhältnissen temporäre Unterkunft Freunden Bekannten Verwandten bestandsrechtliche Absicherung illegale Hausbesetzung Delogierung bedroht Gerichtliches Verfahren Auflösung Delogierungsbeschluss Enteignungsbeschluss Gewalt Strafanzeige Wegweisungsbeschluss Wohnprovisorien Wohnwägen Garagen Keller Dachböden Abbruchhäuser Zelte ungeeigneten Räumen Abbruchgebäuden überfüllten Räumen Mindestquadratmeter 1.1 2.1 3.1 3.2 3.3 4.1 5.1 5.2 6.1 6.2 6.3 7.1 7.2 8.1 8.2 8.3 9.1 9.2 9.3 10.1 11.1 11.2 11.3 12.1 13.1"
 # SoPol Einheiten 7 und 8: Grafiken und Tabellen, die nur als Bild auf den Folien stehen (abgeschrieben).
@@ -104,3 +115,13 @@ FIG[("s8", 12)] = "Ungedeckter medizinischer Bedarf Einkommen 2024 People at ris
 FIG[("s8", 18)] = "Schulbildung Männer Pflichtschule 58,8 26,2 15,0 Höhere Schule Akademie Hochschule 83,8 12,9 3,3 Frauen Pflichtschule 58,8 29,5 11,7 Höhere 82,4 13,3 4,3 sehr guter sehr schlechter Gesundheitszustand Gesundheitsbefragung 2019"
 FIG[("s8", 19)] = "Einkommensklassen medianen Haushaltsäquivalenzeinkommens Männer unter 60 % 60,7 25,3 14,1 150 % 86,0 11,6 2,4 Frauen unter 60 % 64,8 26,6 8,6 150 % 86,7 10,9 2,4 sehr guter sehr schlechter Gesundheitszustand"
 FIG[("s8", 20)] = "Migrationshintergrund Männer Österreich 76,1 18,1 5,8 Ehemaliges Jugoslawien Türkei 61,9 19,9 18,2 Frauen Österreich 76,0 18,6 5,4 Ehemaliges Jugoslawien Türkei 55,9 30,4 13,7 sehr schlechter Gesundheitszustand"
+# SoPol Gruppe E: Bildfolien abgeschrieben.
+FIG[("w2", 12)] = "Das Einkommen der reichsten 10 Prozent ist 30 mal so hoch wie jenes der ärmsten 10 Prozent. Durch sozialstaatliche Umverteilung verringert sich dieses Verhältnis auf das 6-fache. Die Umverteilung durch den Staat schafft mehr Gleichheit."
+FIG[("w2", 14)] = "Wenn Österreich so verteilt wäre wie Vermögen Top 1 % Reichste 2-10 % Nächste 40 % Untere 50 % Dem Top 1 % würden fast 40 % der Fläche gehören die reichsten 2-10 % rund ein Viertel der Fläche die nächsten 40 % etwa ein Drittel die ärmere Hälfte der Bevölkerung teilt sich 2,8 % der Fläche"
+FIG[("w3", 8)] = "Relativer Umverteilungsbeitrag öffentlicher Leistungen direkter Abgaben indirekter Steuern 2019 Öffentliche Bruttopensionen monetäre Leistungen Wohlfahrtsstaatliche Sachleistungen Gesundheit Bildung Indirekte Steuern Einkommensabhängige Abgaben Fürsorge Versorgung Versicherung"
+FIG[("w3", 9)] = "Umverteilungsstudie WIFO Gesundheit Pflege 44 % Bildung 29 % Familie 18 % Arbeitslosigkeit Sozialhilfe 5 % Wohnen 3 % Rund 44 % aller Geld- und Sachleistungen gehen in den Bereich Gesundheit und Pflege. Niedrige Einkommen erhalten 38 % dieser Leistungen, mittlere Einkommen 33 % und hohe Einkommen 29 %. Arbeitslosigkeit Sozialhilfe niedrige Einkommen 83 % Familie 42 % Wohnen 51 % Bildung 37 %"
+FIG[("w4", 10)] = "Gründe für Teilzeitarbeit Betreuung von Kindern oder pflegebedürftigen Erwachsenen keine Vollzeittätigkeit gewünscht andere persönliche oder familiäre Gründe keine Vollzeittätigkeit gefunden schulische oder berufliche Aus- oder Fortbildung sonstige Frauen 38,4 27,3 7,0 8,0 8,7 10,6 Männer 6,8 28,5 8,3 12,4 20,4 23,6 2021"
+FIG[("w6", 6)] = "Arbeitslosenquote nach Ausbildung 2023 Pflichtschule 19,6 % Lehre 5,6 % BMS 3,0 % AHS 5,1 % BHS 3,2 % Uni FH PH Akademie 2,6 % gesamt 6,4 %"
+FIG[("w7", 7)] = "Beratung Pflegegeldberatung Arbeitsrecht Ratgeber Musterbriefe Konsumentenschutz Handytarif-Rechner Brutto-Netto-Rechner Digibonus Bildungsgutschein Wohnen Steuer Pension Mutterschutz Karenz"
+FIG[("w9", 7)] = "Referenzbudgets Fixe Ausgaben Miete Betriebskosten Strom Heizung Öffentlicher Verkehr Telefon Internet Unregelmäßige Ausgaben Kleidung Möbel Gesundheit Soziale und kulturelle Teilhabe Haushaltsausgaben Nahrungsmittel Gesamtausgaben 1.878 Armutsgefährdungsschwelle 1.827"
+FIG[("w9", 18)] = "Neue Richtsätze für Familien minderjährige Personen Mindestsätze bei einem Kind 25 % bei zwei Kindern pro Kind 20 % bei drei Kindern 15 % bei vier Kindern 12,5 % bei fünf oder mehr Kindern 12 % Höchstsätze für das erste bis vierte Kind jeweils 25 % für das fünfte und jedes weitere Kind 12 %"

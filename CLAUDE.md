@@ -50,7 +50,7 @@ Regeln:
 - Prüfungsplan (nur auf der Startseite der LV, nicht im Hub): `planFor` rechnet aus offenen Karten (neu/falsch 2, Box 1 eine, fällig eine) und Tagen bis zum Termin ein Tagesziel, fixiert pro Tag in `S.plan`.
 - Kapitel-Boss: ab 80 % gelernt (`bossState`), 10 schwere Karten, 2 Herzen, Sieg in `S.boss`. Nicht für `sober`-Kapitel und Fälle.
 - Akten: Fallwerkstatt-Fälle haben 8 Vermerke (6 Rasterschritte ab 50 %, Fallkette, Prioritäten einmal richtig, `S.aktOk`); geschlossen in `S.akten`.
-- Offene Fragen in 3 Stufen: Erkennen (eigene Punkte zwischen fremden derselben LV), Ergänzen (Schlüsselwort-Lücken, automatisch gewählt), frei. Normale Runden nehmen die nächste offene Stufe (`nextLfItem`), Probeläufe immer frei. Jede offene Frage und Stufe hat „Überspringen“ ohne Wertung.
+- Offene Fragen in 3 Stufen (seit 29.11.2026): Ergänzen (Schlüsselwort-Lücken), nochmal Ergänzen (andere Schlüsselwörter über `gapWord(t, 1)`, bis 8 Punkte, 3 Ablenkwörter), frei. Die frühere Stufe Erkennen ist entfernt (kam nicht gut an). Normale Runden nehmen die nächste offene Stufe (`nextLfItem`), Probeläufe immer frei. Jede offene Frage und Stufe hat „Überspringen“ ohne Wertung.
 - Sicherung als JSON-Datei (`backupFile`/`restoreState`), Hinweis im Hub nach 7 Tagen ohne Sicherung.
 - Grafiken: `content/figs.py` (kinds lanes, pyramid, compare), je Kapitel; gebaut in `figs` der Kurs-JSON, Zahlen und Seiten geprüft wie Karten. Lange Wörter mit `­` trennen.
 - Recht: Fernlehre-Kapitel aufgelöst und thematisch einsortiert (r8 Verträge/Miete, r9 Sozialhilfe, rx Insolvenz, rl ALV, rkb KBG/Karenz). Die Fragenseite gruppiert nach Fernlehre (`course.groupedLf`).
@@ -74,3 +74,10 @@ Regeln:
 - Offene Fragen: Jeder Antwortpunkt muss zur angezeigten Frage passen. Beantwortet ein Punkt eine Teilfrage der Fernlehre, die nicht im Fragetext steht, die Teilfrage in den Fragetext aufnehmen oder den Punkt streichen (Fälle waren Nr. 13, 15, 18, 21, 23).
 - Keine Geld-Rechenaufgaben (weder `calc` noch MC mit ausgerechneten Summen) und keine Fristrechnungen mit Datum, in keiner LV. Stattdessen abfragen, wie sich ein Betrag zusammensetzt bzw. wann eine Frist beginnt und endet.
 - Instanzen: Karten zur Zuständigkeit nach Strafdrohung (BG bis 1 Jahr, LG Einzelrichter*in bis 5 Jahre, Schöff*innen darüber, Geschworene bei den schwersten Delikten) und Streitwert in `recht_alt.py`.
+
+## SoPol Gruppe A und E, Wiederholung (29.11.2026)
+
+- SoPol gibt es für zwei Studiengruppen: Gruppe A = Kurs `sopol` (Klaus/Lamura), Gruppe E = Kurs `sopole` (Norman Wagner, `content/sopole.py`, Dokumente `w1` bis `w7`, `w9` (IX/X), `wp` Zusammenfassung der vier Prüfungstexte). Einheit VIII von Gruppe E fehlt noch (Kapitel `w8` pending).
+- App: `SOPOL_GROUPS`, `sopolId()`, `MOD()` statt `MODULE`, `ACTIVE()` für Hub, Pläne, Netz und Ich-Seite. Wahl in `S.sopolGroup`, gesetzt beim Öffnen eines der beiden Kurse; Umschalter `groupSwitch()` im Kurs-Start. Themen-ids von Gruppe E beginnen mit `e-`.
+- Keine Namen von Wissenschafter*innen in SoPol abfragen (weder Fragen noch Antworten noch Personenliste); Politiker wie Bismarck und Kreisky bleiben. Pflichttexte von Gruppe E tragen den Autor nur im Thementitel.
+- Gruppe A: letzte Einheit `s9` (Wiederholung) in `content/sopol_w.py`: Prüfungsformat (10 MC in 10 Min., 1 bis 4 richtig; 3 offene zu je 5 Punkten), Fallanalyse-Leitfragen, Kernfrage 15.

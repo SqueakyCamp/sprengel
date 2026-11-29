@@ -4,17 +4,22 @@
 const STORE = "sprengel.v1";
 const DAILY_GOAL = 60;
 const BOX_DAYS = [0, 1, 2, 4, 8, 16];
-const COURSE_IDS = ["matsi", "recht", "sopol", "faelle", "geschichte", "orbe"];
-const MODULE = ["matsi", "recht", "sopol", "faelle"];
+const COURSE_IDS = ["matsi", "recht", "sopol", "sopole", "faelle", "geschichte", "orbe"];
+// SoPol gibt es fuer zwei Studiengruppen mit eigenen Unterlagen: A (sopol) und E (sopole). Angezeigt wird die gewaehlte.
+const SOPOL_GROUPS = [["A", "sopol"], ["E", "sopole"]];
+const sopolId = () => S.sopolGroup === "E" ? "sopole" : "sopol";
+const MOD = () => ["matsi", "recht", sopolId(), "faelle"];
+const ACTIVE = () => COURSE_IDS.filter(id => !SOPOL_GROUPS.some(g => g[1] === id) || id === sopolId());
 const COURSE_DOCS = {
   geschichte: ["e", "a1", "a2", "eb", "rw", "t", "n", "zs", "z", "lf", "j"], matsi: ["msp", "msk"],
-  recht: ["f2", "f3", "f4", "f5", "f6", "f7", "rv", "r2", "r3"], sopol: ["s1", "s2", "s3", "s4", "s5", "s6", "zb", "zf", "zn", "zt", "zw"],
+  recht: ["f2", "f3", "f4", "f5", "f6", "f7", "rv", "r2", "r3"], sopol: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "zb", "zf", "zn", "zt", "zw"],
+  sopole: ["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w9", "wp", "zb"],
   orbe: ["ob"], faelle: ["cr", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "cu", "cb"],
 };
-const NAV_LABEL = { geschichte: "Leitfragen", recht: "Fernlehre", matsi: "Fragen", sopol: "Kernfragen", orbe: "Fragen" };
+const NAV_LABEL = { geschichte: "Leitfragen", recht: "Fernlehre", matsi: "Fragen", sopol: "Kernfragen", sopole: "Kernfragen", orbe: "Fragen" };
 const COURSE_LINE = {
   geschichte: "Leitfragen, Zeitstrahl, Personen", matsi: "WMS, Wohnen, Schulden", recht: "Fernlehren, Instanzen, Fristen",
-  sopol: "Gerechtigkeit, Sozialstaat, Arbeit, Vermögen", faelle: "11 Fälle nach dem Raster", orbe: "Berufsfelder, Einrichtungen, Altfragen",
+  sopol: "Gerechtigkeit, Sozialstaat, Arbeit, Vermögen, Klima, Gesundheit", sopole: "Umverteilung, Arbeitsmarkt, Sozialpartnerschaft, Armut", faelle: "11 Fälle nach dem Raster", orbe: "Berufsfelder, Einrichtungen, Altfragen",
 };
 // Stufen: ein Berufsweg der Sozialen Arbeit in sechs Etappen, die Abstaende wachsen. Danach Ehrenstufen ohne Ende.
 const ETAPPEN = [
@@ -40,7 +45,7 @@ const BADGES = [
   ["learned", "Sitzt", n => `${n} Karten sicher gelernt`, [50, 200, 500, 800], s => Object.values(s.cards).filter(c => c.box >= 2).length],
   ["combo", "Lauf", n => `${n} richtige Antworten in Folge`, [10, 25, 50], s => s.bestCombo],
   ["open", "Frei formuliert", n => `${n} offene Fragen beantwortet`, [5, 25, 75], s => s.opens],
-  ["stufen", "Stufenweise", n => `${n} offene Fragen über Erkennen und Ergänzen erarbeitet`, [3, 15, 40], s => Object.values(s.lfStage).filter(v => v >= 2).length],
+  ["stufen", "Stufenweise", n => `${n} offene Fragen über die Lückentexte erarbeitet`, [3, 15, 40], s => Object.values(s.lfStage).filter(v => v >= 2).length],
   ["stamps", "Stempelsammlung", n => `${n} Stempel in allen LVs zusammen`, [10, 40, 90], () => allStamps()],
   ["boss", "Bossbezwinger*in", n => `${n} ${n === 1 ? "Kapitel-Boss" : "Kapitel-Bosse"} besiegt`, [1, 10, 30], s => Object.keys(s.boss).length],
   ["akten", "Akte zu", n => `${n} ${n === 1 ? "Akte" : "Akten"} abgeschlossen`, [1, 5, 11], s => Object.keys(s.akten).length],
@@ -201,7 +206,7 @@ function planFor(c) {
   const learnedN = c.cards.filter(k => !k.extra && learned(k)).length, all = c.cards.filter(k => !k.extra).length;
   return { id, c, ex, target: p.t[id], did: p.n[id] || 0, pct: all ? learnedN / all : 0, done: p.done.includes(id) };
 }
-const plans = () => COURSE_IDS.map(id => DATA[id] && planFor(DATA[id])).filter(Boolean).sort((a, b) => a.ex.left - b.ex.left);
+const plans = () => ACTIVE().map(id => DATA[id] && planFor(DATA[id])).filter(Boolean).sort((a, b) => a.ex.left - b.ex.left);
 function planTick(cid) {
   const c = DATA[cid]; if (!c) return;
   const pl = planFor(c); if (!pl) return;
@@ -330,7 +335,7 @@ function clearCourse() { document.body.style.removeProperty("--petrol"); }
 function viewHub() {
   clearCourse();
   const lv = level(), st = streak(), today = S.days[dayKey()] || 0, q = quests(); save();
-  const wrong = wrongCards(MODULE).length;
+  const wrong = wrongCards(MOD()).length;
   const tile = id => {
     const c = DATA[id], pct = id === "faelle" ? allCases().reduce((a, x) => a + casePct(x), 0) / allCases().length : coursePct(c), r = rank(c), ex = daysToExam(c);
     const sub = id === "faelle" ? `${Object.keys(S.akten).length} von ${allCases().length} Akten abgeschlossen` : `${stampCount(c)} von ${c.leitfragen.length} ${esc(c.course.openNamePl || "Leitfragen")} gestempelt`;
@@ -354,7 +359,7 @@ function viewHub() {
   <div class="pad">
     <section class="section" style="margin-top:18px"><h2>Tagesaufträge</h2><ul class="quests">${q.pick.map(i => { const [k, goal, label] = QUESTS[i], n = Math.min(q.n[k] || 0, goal), done = q.done.includes(i); return `<li class="${done ? "done" : ""}"><span>${esc(label)}</span><b>${done ? "+15 XP" : `${n}/${goal}`}</b></li>`; }).join("")}</ul></section>
     ${backupNag()}
-    <section class="section"><h2>Modul Grundsicherung</h2><div class="tiles">${MODULE.map(tile).join("")}</div></section>
+    <section class="section"><h2>Modul Grundsicherung</h2><div class="tiles">${MOD().map(tile).join("")}</div></section>
     <section class="section"><h2>Weitere Lehrveranstaltungen</h2><div class="tiles">${tile("orbe")}${tile("geschichte")}</div></section>
     <section class="section"><h2>Mehr zum Studium</h2><div class="tiles"><a class="tile ext" href="https://squeakycamp.github.io/sozialarbeitskarte/" target="_blank" rel="noopener" style="--c:#2E6B4F"><span class="tile-top"><b>Sozialarbeitskarte</b><em>öffnet neu ↗</em></span><span class="small">Wien-Karte sozialer Einrichtungen: wer was anbietet und wo</span></a></div></section>
   </div>`;
@@ -372,7 +377,7 @@ function viewNet() {
   clearCourse();
   const list = LINKS.filter(l => netFilter === "alle" || l.courses.includes(netFilter));
   main.innerHTML = `<div class="pad"><h1 class="h1">Netz</h1><p class="lead">Wo die Lehrveranstaltungen zusammenhängen. ${Object.keys(S.links).length} von ${LINKS.length} gelesen.</p>
-    <div class="tabs"><button aria-pressed="${netFilter === "alle"}" data-net="alle">Alle</button>${COURSE_IDS.map(id => `<button aria-pressed="${netFilter === id}" data-net="${id}">${esc(DATA[id].course.short || "Geschichte")}</button>`).join("")}</div>
+    <div class="tabs"><button aria-pressed="${netFilter === "alle"}" data-net="alle">Alle</button>${ACTIVE().map(id => `<button aria-pressed="${netFilter === id}" data-net="${id}">${esc(DATA[id].course.short || "Geschichte")}</button>`).join("")}</div>
     <div class="reading">${list.map(linkBox).join("")}</div></div>`;
 }
 
@@ -382,6 +387,9 @@ function examBlock(ex) {
   if (ex) return `<p class="small" style="color:var(--on-petrol-soft);margin-top:8px">${esc(exText)}</p>`;
   if (D.course.exams?.length) return `<div class="exam-pick"><b>Wann schreibst du die Prüfung?</b><div class="row">${D.course.exams.map(e => `<button class="btn small" data-exam="${e.id}">${esc(e.label)}, ${e.date.slice(8)}.${e.date.slice(5, 7)}.</button>`).join("")}</div></div>`;
   return `<form class="exam-pick" data-exam-form><label for="exd"><b>Prüfungstermin</b> (die Abstände der Wiederholung richten sich danach)</label><div class="row"><input id="exd" name="d" type="date"><button class="btn small">Speichern</button></div></form>`;
+}
+function groupSwitch() {
+  return `<div class="grp" role="group" aria-label="Deine SoPol-Gruppe"><span>Deine Gruppe</span>${SOPOL_GROUPS.map(([g, cid]) => `<button data-go="#/${cid}" aria-pressed="${D.course.id === cid}">Gruppe ${g}<small>${esc(DATA[cid].course.lecturer)}</small></button>`).join("")}</div>`;
 }
 function viewHome() {
   if (D.course.id === "faelle") return viewCases();
@@ -395,6 +403,7 @@ function viewHome() {
   main.innerHTML = `
   <header class="hero"><div class="hero-in">
     <div class="hero-top"><h1>${esc(D.course.short)}</h1><div class="level">${esc(label)}<br>${xp} XP</div></div>
+    ${D.course.group ? groupSwitch() : ""}
     <div class="stats">
       <div class="stat"><b>${st}</b><span>${st === 1 ? "Tag" : "Tage"} in Folge</span></div>
       <div class="stat"><b>${stampCount()}/${n}</b><span>Stempel</span></div>
@@ -541,7 +550,7 @@ function spread(list) { // gleiche Themen nicht direkt hintereinander
   }
   return out;
 }
-// Offene Fragen werden schrittweise schwerer: 1 Erkennen, 2 Ergaenzen, dann frei. In normalen Runden kommt die naechste offene Stufe.
+// Offene Fragen werden schrittweise schwerer: 1 Ergaenzen, 2 nochmal Ergaenzen mit anderen Luecken, dann frei. In normalen Runden kommt die naechste offene Stufe.
 const stageOf = (l, c = DATA[l.course]) => S.lfStage[lfKey(l.n, c)] || 0;
 const canStage = l => l.points.length >= 2;
 function lfItem(l, stage) {
@@ -586,9 +595,9 @@ function startRun(kind, opts = {}) {
   } else if (kind === "wrong") {
     items = spread(shuffle(wrongCards([D.course.id])).slice(0, 12)); title = "Fehler üben";
   } else if (kind === "wrongmix") {
-    items = spread(shuffle(wrongCards(MODULE)).slice(0, 12)); title = "Fehler üben";
+    items = spread(shuffle(wrongCards(MOD())).slice(0, 12)); title = "Fehler üben";
   } else if (kind === "mix") {
-    const pool = MODULE.flatMap(id => DATA[id].cards).filter(k => k.course !== "faelle" || k.solo); // Fallketten und Reihungen brauchen den ganzen Fall
+    const pool = MOD().flatMap(id => DATA[id].cards).filter(k => k.course !== "faelle" || k.solo); // Fallketten und Reihungen brauchen den ganzen Fall
     items = pick(pool, 12); title = "Modul-Mix";
   } else if (kind === "chapter") {
     const ch = chapterOf(opts.ch);
@@ -684,8 +693,7 @@ function renderCard() {
   R.answered = false; R.state = {};
   window.scrollTo(0, 0);
   if (k.type === "open") return renderOpen(k);
-  if (k.type === "stage1") return renderStage1(k);
-  if (k.type === "stage2") return renderStage2(k);
+  if (k.type === "stage1" || k.type === "stage2") return renderGap(k);
   const head = runHeader(k) + cardTag(k);
   if (k.type === "mc") {
     R.state.opts = shuffle([k.right, ...k.wrong]);
@@ -798,7 +806,7 @@ function renderOpen(k) {
 const skipBtn = () => `<button class="skip" data-skip>Überspringen, zählt nicht</button>`;
 function skipItem() { R.skipped++; nextCard(); }
 
-/* Stufe 1: Erkennen. Welche Punkte gehoeren zur Antwort? Dazwischen Punkte aus anderen Fragen derselben LV. */
+/* Ablenkpunkte aus anderen Fragen derselben LV (fuer Ablenkwoerter im Lueckentext). */
 function stageForeign(l, n) {
   const c = DATA[l.course], same = c.leitfragen.filter(x => x.n !== l.n && x.ch === l.ch), other = c.leitfragen.filter(x => x.n !== l.n && x.ch !== l.ch);
   const pool = [...shuffle(same.flatMap(x => x.points)), ...shuffle(other.flatMap(x => x.points))];
@@ -806,53 +814,39 @@ function stageForeign(l, n) {
   for (const p of pool) { if (out.length >= n) break; if (!own.has(p.t) && !out.some(o => o.t === p.t)) out.push(p); }
   return out;
 }
-function renderStage1(k) {
-  const l = k.leit, s = R.state;
-  if (!s.opts) {
-    const own = shuffle(l.points).slice(0, 6), foreign = stageForeign(l, Math.min(4, Math.max(2, Math.round(own.length * .6))));
-    s.opts = shuffle([...own.map(p => ({ ...p, own: true })), ...foreign.map(p => ({ ...p, own: false }))]); s.sel = new Set();
-  }
-  main.innerHTML = `<div class="run">${runHeader(k)}<div class="tag">${esc(openName(DATA[l.course]))} ${l.n}, Stufe 1 von 3: Erkennen</div>
-    <p class="q">${esc(l.q)}</p><p class="tag" style="margin-top:4px">Welche Punkte gehören in die Antwort? Die anderen stammen aus anderen Fragen.</p><div class="grow"></div>
-    <div class="answers">${s.opts.map((o, i) => `<button class="opt st-opt" aria-pressed="${s.sel.has(i)}" data-st1="${i}">${esc(o.t)}</button>`).join("")}</div>
-    <div style="margin-top:12px"><button class="btn" data-st1-check ${s.sel.size ? "" : "disabled"}>Prüfen</button>${skipBtn()}</div></div>`;
-}
-function checkStage1(k) {
-  const s = R.state, l = k.leit;
-  const miss = s.opts.filter((o, i) => o.own !== s.sel.has(i)).length, ok = miss <= 1;
-  stageDone(k, 1, ok, s.opts.map((o, i) => { const p = s.sel.has(i); return `<div class="opt ${o.own && p ? "right" : o.own ? "missed" : p ? "wrong" : ""}">${o.own ? "" : `<small>Gehört zu einer anderen Frage</small><br>`}${esc(o.t)}</div>`; }).join(""),
-    ok ? (miss ? "Fast alles richtig erkannt. Damit ist Stufe 2 dran: Lücken ergänzen." : "Alles richtig erkannt. Als Nächstes kommt Stufe 2: Lücken ergänzen.") : "Hier waren noch mehrere Punkte falsch zugeordnet. Lies die grün markierten nach, dann versuch es nochmal.");
-}
-/* Stufe 2: Ergaenzen. In jedem Punkt fehlt ein Schluesselwort; Woerter aus einer Wortbank einsetzen. */
+/* Stufen 1 und 2: Ergaenzen. In jedem Punkt fehlt ein Schluesselwort; Woerter aus einer Wortbank einsetzen.
+   Stufe 2 nimmt andere Schluesselwoerter als Stufe 1, mehr Punkte und mehr Ablenkwoerter (Wunsch 29.11.2026 statt Erkennen). */
 const GAP_STOP = new Set("aber alle allem allen aller alles auch dabei damit dann darauf daraus dass deren diese diesem diesen dieser dieses durch einem einen einer eines erst etwa ihre ihrem ihren ihrer nach nicht noch oder ohne sich sind sowie statt über unter viele vielen wegen wenn werden wird wurde wurden zwischen seit beim keine kein mehr nur sehr gibt kann können muss müssen soll sollen haben hatte hatten waren worden selbst immer schon wieder eigene eigenen eigener".split(" "));
-function gapWord(t) {
-  const words = (t.match(/[A-Za-zÄÖÜäöüß§][\wÄÖÜäöüß-]*/g) || []).filter(w => w.length >= 6 && !GAP_STOP.has(w.toLowerCase()));
+function gapWord(t, alt = 0) {
+  const words = [...new Set((t.match(/[A-Za-zÄÖÜäöüß§][\wÄÖÜäöüß-]*/g) || []).filter(w => w.length >= 6 && !GAP_STOP.has(w.toLowerCase())))];
   if (!words.length) return null;
-  const caps = words.filter(w => /^[A-ZÄÖÜ]/.test(w));
-  return (caps.length ? caps : words).sort((a, b) => b.length - a.length)[0];
+  const byLen = (a, b) => b.length - a.length, caps = words.filter(w => /^[A-ZÄÖÜ]/.test(w)).sort(byLen);
+  const ranked = [...caps, ...words.filter(w => !caps.includes(w)).sort(byLen)];
+  return ranked[Math.min(alt, ranked.length - 1)];
 }
-function renderStage2(k) {
-  const l = k.leit, s = R.state;
+const gapRound = k => k.type === "stage1" ? 1 : 2;
+function renderGap(k) {
+  const l = k.leit, s = R.state, round = gapRound(k);
   if (!s.gaps) {
     // Auswahl zufaellig, Reihenfolge wie in der Antwort, damit die Punkte logisch aufeinander folgen (z. B. Instanzenzug)
-    const pick6 = new Set(shuffle(l.points.map((_, i) => i)).slice(0, 6));
-    s.gaps = l.points.filter((_, i) => pick6.has(i)).map(p => ({ p, w: gapWord(p.t) })).filter(g => g.w);
-    const extra = stageForeign(l, 6).map(p => gapWord(p.t)).filter(w => w && !s.gaps.some(g => g.w === w)).slice(0, 2);
+    const pick = new Set(shuffle(l.points.map((_, i) => i)).slice(0, round === 1 ? 6 : 8));
+    s.gaps = l.points.filter((_, i) => pick.has(i)).map(p => ({ p, w: gapWord(p.t, round - 1) })).filter(g => g.w);
+    const extra = stageForeign(l, 8).map(p => gapWord(p.t, round - 1)).filter(w => w && !s.gaps.some(g => g.w === w)).slice(0, round === 1 ? 2 : 3);
     s.bank = shuffle([...s.gaps.map(g => g.w), ...extra]); s.fill = s.gaps.map(() => null); s.cur = 0;
     if (s.gaps.length < 2) { k.type = "open"; return renderOpen(k); }
   }
   const used = new Set(s.fill.filter(x => x !== null));
-  main.innerHTML = `<div class="run">${runHeader(k)}<div class="tag">${esc(openName(DATA[l.course]))} ${l.n}, Stufe 2 von 3: Ergänzen</div>
-    <p class="q">${esc(l.q)}</p><p class="tag" style="margin-top:4px">Tippe eine Lücke an und dann das passende Wort.</p>
+  main.innerHTML = `<div class="run">${runHeader(k)}<div class="tag">${esc(openName(DATA[l.course]))} ${l.n}, Stufe ${round} von 3: ${round === 1 ? "Ergänzen" : "Nochmal ergänzen"}</div>
+    <p class="q">${esc(l.q)}</p><p class="tag" style="margin-top:4px">${round === 1 ? "Tippe eine Lücke an und dann das passende Wort." : "Andere Lücken als in Stufe 1 und mehr Ablenkwörter. Tippe eine Lücke an und dann das Wort."}</p>
     <ol class="gaps">${s.gaps.map((g, i) => { const [a, ...b] = g.p.t.split(g.w); const f = s.fill[i];
       return `<li>${esc(a)}<button class="gap ${s.cur === i ? "cur" : ""} ${f !== null ? "full" : ""}" data-gap="${i}" aria-label="Lücke ${i + 1}${f !== null ? ": " + esc(s.bank[f]) : ""}">${f !== null ? esc(s.bank[f]) : "…"}</button>${esc(b.join(g.w))}</li>`; }).join("")}</ol>
     <div class="grow"></div><div class="bank">${s.bank.map((w, i) => `<button class="opt" data-bank="${i}" ${used.has(i) ? "disabled" : ""}>${esc(w)}</button>`).join("")}</div>
     <div style="margin-top:12px"><button class="btn" data-st2-check ${s.fill.every(x => x !== null) ? "" : "disabled"}>Prüfen</button>${skipBtn()}</div></div>`;
 }
-function checkStage2(k) {
-  const s = R.state, hit = s.gaps.filter((g, i) => s.bank[s.fill[i]] === g.w).length, ratio = hit / s.gaps.length, ok = ratio >= .8;
-  stageDone(k, 2, ok, s.gaps.map((g, i) => { const r = s.bank[s.fill[i]] === g.w; return `<div class="opt ${r ? "right" : "wrong"}">${esc(g.p.t)}${r ? "" : `<br><small>Du hattest: ${esc(s.bank[s.fill[i]])}</small>`}</div>`; }).join(""),
-    ok ? "Lücken sitzen. Jetzt bist du bereit für Stufe 3: die Antwort frei formulieren." : `${hit} von ${s.gaps.length} Lücken richtig. Ab 80 % ist die Stufe geschafft.`);
+function checkGap(k) {
+  const s = R.state, round = gapRound(k), hit = s.gaps.filter((g, i) => s.bank[s.fill[i]] === g.w).length, ratio = hit / s.gaps.length, ok = ratio >= .8;
+  stageDone(k, round, ok, s.gaps.map((g, i) => { const r = s.bank[s.fill[i]] === g.w; return `<div class="opt ${r ? "right" : "wrong"}">${esc(g.p.t)}${r ? "" : `<br><small>Du hattest: ${esc(s.bank[s.fill[i]])}</small>`}</div>`; }).join(""),
+    ok ? (round === 1 ? "Lücken sitzen. Als Nächstes kommt Stufe 2: dieselbe Frage mit anderen Lücken." : "Auch die neuen Lücken sitzen. Jetzt bist du bereit für Stufe 3: die Antwort frei formulieren.") : `${hit} von ${s.gaps.length} Lücken richtig. Ab 80 % ist die Stufe geschafft.`);
 }
 function stageDone(k, stage, ok, given, msg) {
   const l = k.leit, key = lfKey(l.n, DATA[l.course]);
@@ -1138,7 +1132,7 @@ function viewLfDetail(n) {
     ${l.group ? `<p class="small">${esc(l.group)}</p>` : ""}
     <p class="q" style="margin-top:8px">${esc(l.q)}</p>
     <p class="small" style="margin-top:6px">${lfScore(n)} % bis zum Stempel gesammelt (ab 80 %; freie Antwort zählt 60 %, Quizkarten 40 %, ab 70 % der Punkte gilt die Antwort als voll)${open ? `, zuletzt ${Math.round(open.last * 100)} % der Punkte genannt` : ""}</p>
-    ${canStage(l) ? `<ol class="ladder">${[["Erkennen", "Richtige Punkte zwischen fremden finden"], ["Ergänzen", "Schlüsselwörter in die Lücken setzen"], ["Frei formulieren", "Selbst antworten und abhaken"]].map(([t, d], i) => { const st = stageOf(l), done = i < 2 ? st > i : !!open, next = i === Math.min(2, st);
+    ${canStage(l) ? `<ol class="ladder">${[["Ergänzen", "Schlüsselwörter in die Lücken setzen"], ["Nochmal ergänzen", "Andere Lücken, mehr Ablenkwörter"], ["Frei formulieren", "Selbst antworten und abhaken"]].map(([t, d], i) => { const st = stageOf(l), done = i < 2 ? st > i : !!open, next = i === Math.min(2, st);
       return `<li class="${done ? "done" : ""} ${next ? "next" : ""}"><button data-open-run="${n}" data-stage="${i + 1}"><span class="n">${done ? "✓" : i + 1}</span><span><b>${t}</b><small>${d}</small></span></button></li>`; }).join("")}</ol>` : ""}
     <div class="pcta">${canStage(l) ? "" : `<button class="btn" data-open-run="${n}" data-stage="3">Frei beantworten</button>`}${cards.length ? `<button class="btn ghost" data-lf-run="${n}">${cards.length} Quizkarten üben</button>` : ""}</div>
     <section class="section"><h2>Musterantwort</h2>
@@ -1211,10 +1205,10 @@ function viewLevels() {
     <section class="section"><h2>So gibt es XP</h2><ul class="xplist">
       <li><b>10 bis 15</b>Richtige Karte, mit Serie bis 5 mehr; Fallkette, Zuordnen und Rechnen 5 mehr</li><li><b>2</b>Falsche Karte</li>
       <li><b>3</b>Richtige Antwort in der Blitzrunde, neuer Rekord 15</li><li><b>10 bis 35</b>Offene Frage frei beantwortet</li>
-      <li><b>12</b>Stufe Erkennen oder Ergänzen geschafft</li><li><b>15</b>Tagesauftrag</li><li><b>10</b>Prüfungsplan des Tages erfüllt</li>
+      <li><b>12</b>Lückentext-Stufe geschafft</li><li><b>15</b>Tagesauftrag</li><li><b>10</b>Prüfungsplan des Tages erfüllt</li>
       <li><b>60</b>Kapitel-Boss besiegt</li><li><b>50</b>Akte abgeschlossen</li><li><b>5</b>Exkurs gelesen</li></ul></section>
     <section class="section"><h2>Ränge in den Lehrveranstaltungen</h2><p class="small">Jede LV hat eigene Ränge, gezählt werden nur die XP aus dieser LV. Nach dem letzten Rang gibt es Sterne.</p>
-    ${COURSE_IDS.map(id => { const c = DATA[id], r = c.course.ranks; if (!r) return ""; const x = S.cx[id] || 0, rk = rank(c);
+    ${ACTIVE().map(id => { const c = DATA[id], r = c.course.ranks; if (!r) return ""; const x = S.cx[id] || 0, rk = rank(c);
       return `<details class="rankbox"><summary><b>${esc(c.course.short || "Geschichte")}</b> <span class="small">${esc(rk.name)}, ${x.toLocaleString("de-AT")} XP</span></summary><ol class="lflist lvls">${r.map((y, i) => rankRow(y, i, rankIdx(r, x), x, r)).join("")}</ol></details>`; }).join("")}</section></div>`;
 }
 
@@ -1267,14 +1261,14 @@ function restoreState(text) {
 /* ---------- Ich ---------- */
 function viewMe() {
   const lv = level();
-  const seen = Object.keys(S.cards).length, total = COURSE_IDS.reduce((a, id) => a + DATA[id].cards.length, 0);
+  const seen = Object.keys(S.cards).length, total = ACTIVE().reduce((a, id) => a + DATA[id].cards.length, 0);
   main.innerHTML = `<div class="pad"><button class="lvhero me" data-go="#/stufen" style="--lc:${lv.col}">${emblem(lv, 84)}<div><p class="small">${esc(lv.et)}, Stufe ${lv.n} von ${LEVELS.length}</p><h1 class="h1">${esc(lv.name)}</h1>
       <p class="small">${S.xp.toLocaleString("de-AT")} XP, noch ${lv.toNext.toLocaleString("de-AT")} bis „${esc(lv.next.name)}“. Alle Stufen ›</p></div></button>
     <p class="small" style="margin-top:10px">${seen} von ${total} Karten gesehen, längste Serie ${S.bestStreak} Tage, ${Object.keys(S.akten).length} Akten abgeschlossen, ${Object.keys(S.boss).length} Bosse besiegt, ${Object.keys(S.links).length} Exkurse gelesen</p>
-    <section class="section"><h2>Lehrveranstaltungen</h2><div class="ranks">${COURSE_IDS.map(id => { const c = DATA[id], r = rank(c), xp = S.cx[id] || 0; return `<div class="rank"><b>${esc(id === "geschichte" ? "Geschichte" : c.course.name)}</b><span class="small">${r ? esc(r.name) + ", " : ""}${xp} XP${r?.next ? `, nächster Rang bei ${r.next[0]}` : ""}</span>${r ? `<div class="progress"><i style="width:${r.pct * 100}%"></i></div>` : ""}</div>`; }).join("")}</div></section>
+    <section class="section"><h2>Lehrveranstaltungen</h2><div class="ranks">${ACTIVE().map(id => { const c = DATA[id], r = rank(c), xp = S.cx[id] || 0; return `<div class="rank"><b>${esc(id === "geschichte" ? "Geschichte" : c.course.name)}</b><span class="small">${r ? esc(r.name) + ", " : ""}${xp} XP${r?.next ? `, nächster Rang bei ${r.next[0]}` : ""}</span>${r ? `<div class="progress"><i style="width:${r.pct * 100}%"></i></div>` : ""}</div>`; }).join("")}</div></section>
     <section class="section"><h2>Abzeichen</h2><p class="small">Jedes Abzeichen hat Stufen von Bronze bis Platin.</p><div class="badges">${BADGES.map(b => badgeCard(b, tierOf(b))).join("")}</div></section>
     <section class="section"><h2>Prüfungstermine</h2>
-      ${COURSE_IDS.filter(id => id !== "faelle").map(id => { const c = DATA[id], ex = c.course.exams || [], cur = daysToExam(c); return `<div class="exam-row"><b>${esc(c.course.short || "Geschichte")}</b>${ex.length ? `<div class="field-row">${ex.map(e => `<button class="btn small ${cur?.id === e.id ? "" : "ghost"}" data-exam2="${id}:${e.id}">${esc(e.label)}, ${e.date.slice(8)}.${e.date.slice(5, 7)}.</button>`).join("")}</div>` : `<form class="field-row" data-exam-form data-c="${id}"><input name="d" type="date" value="${esc(S.exDate[id] || "")}" aria-label="Prüfungstermin ${esc(c.course.short)}"><button class="btn small ghost">Speichern</button></form>`}</div>`; }).join("")}
+      ${ACTIVE().filter(id => id !== "faelle").map(id => { const c = DATA[id], ex = c.course.exams || [], cur = daysToExam(c); return `<div class="exam-row"><b>${esc(c.course.short || "Geschichte")}</b>${ex.length ? `<div class="field-row">${ex.map(e => `<button class="btn small ${cur?.id === e.id ? "" : "ghost"}" data-exam2="${id}:${e.id}">${esc(e.label)}, ${e.date.slice(8)}.${e.date.slice(5, 7)}.</button>`).join("")}</div>` : `<form class="field-row" data-exam-form data-c="${id}"><input name="d" type="date" value="${esc(S.exDate[id] || "")}" aria-label="Prüfungstermin ${esc(c.course.short)}"><button class="btn small ghost">Speichern</button></form>`}</div>`; }).join("")}
       <p class="small" style="margin-top:6px">ORBE-Termin bitte selbst eintragen. SoPol-Termin laut Semesterplan, Geschichte laut Einführungsfolie. Bei Geschichte kommt die schriftliche Reflexion mit mindestens 3500 Zeichen dazu.</p></section>
     <section class="section"><h2>Folien</h2>
       ${S.key ? `<p>Folien sind freigeschaltet.</p>` : `<p>Folien sind gesperrt. Gib den Code ein, um sie zu öffnen.</p><form class="field-row" data-unlock-form><input type="text" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Zugangscode" aria-label="Zugangscode"><button class="btn small">Freischalten</button></form><p class="small" data-unlock-msg></p>`}
@@ -1290,7 +1284,7 @@ function viewMe() {
       <div class="field-row"><button class="btn small ghost" data-reset>Fortschritt löschen</button></div><p class="small" id="bakmsg"></p>
     </section>
     <section class="section"><h2>Woher der Inhalt kommt</h2>
-      ${COURSE_IDS.map(id => { const c = DATA[id].course; return `<p class="small" style="margin-top:6px"><b>${esc(id === "geschichte" ? "Geschichte" : c.name)}.</b> ${esc(c.source || "Fragen und Zusammenfassungen wurden aus den Folien, der Zeittafel und dem Zusatztext „100 Jahre Wiener Jugendamt“ geschrieben und mit den Seiten verknüpft. Der Reader ist noch nicht enthalten.")}</p>`; }).join("")}
+      ${ACTIVE().map(id => { const c = DATA[id].course; return `<p class="small" style="margin-top:6px"><b>${esc(id === "geschichte" ? "Geschichte" : c.name)}.</b> ${esc(c.source || "Fragen und Zusammenfassungen wurden aus den Folien, der Zeittafel und dem Zusatztext „100 Jahre Wiener Jugendamt“ geschrieben und mit den Seiten verknüpft. Der Reader ist noch nicht enthalten.")}</p>`; }).join("")}
     </section></div>`;
 }
 /* ---------- Folienansicht ---------- */
@@ -1433,11 +1427,9 @@ document.addEventListener("click", e => {
   if (!R || R.answered) return;
   const k = R.items[R.i], s = R.state;
   if (has("data-skip")) { skipItem(); return; }
-  if (has("data-st1")) { const i = +a("data-st1"); s.sel.has(i) ? s.sel.delete(i) : s.sel.add(i); b.setAttribute("aria-pressed", s.sel.has(i)); $("[data-st1-check]").disabled = !s.sel.size; return; }
-  if (has("data-st1-check")) { checkStage1(k); return; }
-  if (has("data-gap")) { const i = +a("data-gap"); if (s.fill[i] !== null) s.fill[i] = null; s.cur = i; renderStage2(k); return; }
-  if (has("data-bank")) { if (s.cur === null || s.cur === undefined) s.cur = s.fill.indexOf(null); if (s.cur < 0) return; s.fill[s.cur] = +a("data-bank"); const nx = s.fill.findIndex((x, j) => x === null && j > s.cur); s.cur = nx >= 0 ? nx : s.fill.indexOf(null); renderStage2(k); return; }
-  if (has("data-st2-check")) { checkStage2(k); return; }
+  if (has("data-gap")) { const i = +a("data-gap"); if (s.fill[i] !== null) s.fill[i] = null; s.cur = i; renderGap(k); return; }
+  if (has("data-bank")) { if (s.cur === null || s.cur === undefined) s.cur = s.fill.indexOf(null); if (s.cur < 0) return; s.fill[s.cur] = +a("data-bank"); const nx = s.fill.findIndex((x, j) => x === null && j > s.cur); s.cur = nx >= 0 ? nx : s.fill.indexOf(null); renderGap(k); return; }
+  if (has("data-st2-check")) { checkGap(k); return; }
   if (has("data-mc")) {
     const o = s.opts[+a("data-mc")], ok = o === k.right, gain = score(k, ok);
     if (R.kind === "blitz") return blitzNext(ok, k);
@@ -1518,7 +1510,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Enter") { const c = $("[data-chain-next]"); if (c) { e.preventDefault(); c.click(); return; } }
   if (e.key === "Enter" && R.answered) { e.preventDefault(); nextCard(); return; }
   const n = +e.key;
-  if (n >= 1 && n <= 5) { const opts = main.querySelectorAll("[data-mc],[data-tf],[data-multi],[data-bk],[data-chain],[data-st1]"); opts[n - 1]?.click(); }
+  if (n >= 1 && n <= 5) { const opts = main.querySelectorAll("[data-mc],[data-tf],[data-multi],[data-bk],[data-chain]"); opts[n - 1]?.click(); }
 });
 
 /* ---------- Navigation ---------- */
@@ -1534,6 +1526,7 @@ function route() {
   if (p[0] === "lf" || p[0] === "stoff") p = ["geschichte", ...p]; // alte Links
   if (p[0] === "angekommen") p = S.last ? [S.last] : [];
   if (COURSE_IDS.includes(p[0])) {
+    const grp = SOPOL_GROUPS.find(g => g[1] === p[0]); if (grp) S.sopolGroup = grp[0];
     useCourse(p[0]); save();
     const sub = p[1], tab = !sub ? "home" : sub;
     renderNav(tab === "fall" ? "home" : tab, D);

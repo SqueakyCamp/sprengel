@@ -72,7 +72,7 @@ FIGS = {
     ]),
   ],
   "sopol": [
-    dict(id="fig-regime", ch="e2", title="Wohlfahrtsregime nach Esping-Andersen", lead="Nicht mehr oder weniger Staat, sondern verschiedene Varianten. Tippe auf ein Regime.", kind="compare", rows=["Leistungen", "Dekommodifizierung", "Beispiele"], cols=[
+    dict(id="fig-regime", ch="e2", title="Drei idealtypische Wohlfahrtsregime", lead="Nicht mehr oder weniger Staat, sondern verschiedene Varianten. Tippe auf ein Regime.", kind="compare", rows=["Leistungen", "Dekommodifizierung", "Beispiele"], cols=[
       COL("Liberal", text="Geringe, steuerfinanzierte Grundsicherung und private Zusatzversicherungen. Geringe Dekommodifizierung: Wer seine Arbeitskraft nicht verkaufen kann, ist schlecht abgesichert. Bestehende Ungleichheit verfestigt sich.", src=[("s2",18),("s2",19)], cells=["gering, steuerfinanziert, privat ergänzt", "gering", "USA, Großbritannien"]),
       COL("Konservativ", text="Statusgebundene, beitragsfinanzierte Sozialleistungen, starker Einfluss der Kirche und zentrale Rolle der Familie. Mittlere Dekommodifizierung, vorwiegend auf Statuserhalt gerichtet. Österreich gehört dazu.", src=[("s2",19)], cells=["statusgebunden, beitragsfinanziert", "mittel", "Österreich, Deutschland"], tag="hi"),
       COL("Sozial\u00addemokratisch", text="Umfassende, steuerfinanzierte Sozialleistungen, hohe Dekommodifizierung und umfassende Solidarität.", src=[("s2",19)], cells=["umfassend, steuerfinanziert", "hoch", "Schweden, Dänemark"]),
