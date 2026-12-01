@@ -5,6 +5,26 @@ class Course:
         self.meta = dict(id=id, **meta)
         self.chapters, self.topics, self.cards, self.opens = [], [], [], []
         self.terms, self.traps, self.people, self.timeline = [], [], [], []
+        self.quotes, self.cases = [], []
+
+    def QUOTE(self, topic, text, src, who):
+        """Zitat aus einem Text der LV, erscheint als eigener Block bei der Einordnung, in der Zusammenfassung und in der Einfuehrung.
+        text ist woertlich (Auslassungen mit [...]), who die Kurzangabe wie „Grunwald/Thiersch 2018, S. 307“."""
+        self.quotes.append(dict(topic=topic, kind="quote", text=text, src=src, who=who))
+
+    def READ(self, topic, text, src):
+        """Verweis zum Weiterlesen: was im Text noch steht, ohne es abzufragen."""
+        self.quotes.append(dict(topic=topic, kind="read", text=text, src=src, who=""))
+
+    def CASE(self, id, title, text, src):
+        """Fallvignette aus den Unterlagen; offene Fragen mit case=id zeigen sie ueber der Frage."""
+        self.cases.append(dict(id=id, title=title, text=text, src=src))
+
+    def INTRO(self, ch, lead):
+        """Einleitender Satz fuer die Kapitel-Einfuehrung (Input und Quiz im Wechsel)."""
+        for c in self.chapters:
+            if c["id"] == ch:
+                c["intro"] = lead
 
     def CH(self, id, name, span, line, docs, pending=False):
         self.chapters.append(dict(id=id, name=name, span=span, line=line, docs=docs, sober=False, book=None, pending=pending))
@@ -46,9 +66,9 @@ class Course:
     def CALC(self, topic, lf, q, expr, unit, steps, why, src=None, tol=0.5):
         self._add("calc", topic, lf, why, src, q=q, answer=round(eval(expr), 2), unit=unit, steps=steps, tol=tol)
 
-    def OPEN(self, n, group, q, gist, points, ch, note=None, deep=None):
+    def OPEN(self, n, group, q, gist, points, ch, note=None, deep=None, case=None):
         self.opens.append(dict(n=n, group=group, q=q, gist=gist, points=[dict(t=t, src=s) for t, s in points], ch=ch, note=note,
-                               **({"deep": [dict(t=t, src=s) for t, s in deep]} if deep else {})))
+                               **({"deep": [dict(t=t, src=s) for t, s in deep]} if deep else {}), **({"case": case} if case else {})))
 
     def TERM(self, term, text, src):
         self.terms.append(dict(term=term, text=text, src=src))

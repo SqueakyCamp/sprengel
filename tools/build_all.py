@@ -21,7 +21,9 @@ def load(did, path):
     TEXT[did] = {i + 1: re.sub(r"\s+", " ", p.get_text()) for i, p in enumerate(pdf)}
 for did, (fn, _, _) in D.DOCS.items():
     load(did, ROOT / "source/gs" / fn)
-    if did in D.OCR:
+    if did in D.OCR and not (ROOT / "source/gs" / D.OCR[did]).exists():
+        print("OCR fehlt noch:", D.OCR[did])
+    elif did in D.OCR:
         ocr = json.loads((ROOT / "source/gs" / D.OCR[did]).read_text())
         for k, v in ocr.items():
             TEXT[did][int(k)] += " " + " ".join(v)
@@ -72,6 +74,41 @@ def check_words(label, text, src):
     miss = [w for w in words if stem(w) not in hay and w.lower()[:6] not in hay_raw]
     if len(miss) / len(words) > 0.5:
         soft.append(f"{label}: {len(miss)}/{len(words)} fehlen {miss[:6]} :: {text[:80]}")
+
+def norm_words(t):
+    t = t.replace("\u00ad", "").replace("ﬁ", "fi").replace("ﬂ", "fl").replace("ß", "ss")
+    t = t.translate(str.maketrans("äöüÄÖÜ", "aouAOU"))
+    t = re.sub(r"(\w)[-­]\s+(\w)", r"\1\2", t)
+    return [w.lower() for w in re.findall(r"[A-Za-zÄÖÜäöüß]{3,}", t)]
+
+def check_quote(label, q):
+    """Zitate muessen woertlich auf den zitierten Seiten stehen (OCR-Fehler toleriert: 85 % der Woerter)."""
+    hay = set(norm_words(pagetext([tuple(x) for x in q["src"]])))
+    words = [w for w in norm_words(q["text"].replace("[...]", " ")) if w not in ("und", "der", "die", "das")]
+    raw = pagetext([tuple(x) for x in q["src"]]).lower().replace("ß", "ss").translate(str.maketrans("äöü", "aou"))
+    glued = re.sub(r"[^a-z]", "", raw)
+    miss = [w for w in words if w not in hay and w not in glued]  # OCR klebt Woerter oft zusammen
+    ocr = any(d in D.OCR for d, _ in q["src"])
+    if words and len(miss) / len(words) > ((0.3 if ocr else 0.15) if q["kind"] == "quote" else 0.5):
+        (errors if q["kind"] == "quote" else soft).append(f"{label}: {len(miss)}/{len(words)} Woerter fehlen {miss[:8]} :: {q['text'][:70]}")
+
+# Seit 01.12.2026: Antwortoptionen gleich ausfuehrlich, die richtige darf nicht durch Laenge oder Klammer-Erklaerung auffallen.
+BALANCED = {"ih"}
+def check_balance(label, k):
+    if k["type"] == "mc":
+        r, w = k["right"], k["wrong"]
+        if len(r) > 1.45 * max(len(x) for x in w) + 12:
+            errors.append(f"{label}: richtige Antwort deutlich laenger ({len(r)} vs. max {max(len(x) for x in w)})")
+        if "(" in r and not any("(" in x for x in w):
+            errors.append(f"{label}: nur die richtige Antwort hat eine Klammer")
+    if k["type"] == "multi":
+        ar = sum(map(len, k["right"])) / len(k["right"]); aw = sum(map(len, k["wrong"])) / len(k["wrong"])
+        if ar > 1.5 * aw + 10:
+            errors.append(f"{label}: richtige Antworten im Schnitt deutlich laenger ({ar:.0f} vs. {aw:.0f})")
+    if k["type"] == "chain":
+        for st in k["steps"]:
+            if len(st["right"]) > 1.45 * max(len(x) for x in st["wrong"]) + 12:
+                errors.append(f"{label}: Fallkette, richtige Antwort deutlich laenger: {st['right'][:50]}")
 
 def card_text(k):
     t = k["type"]
@@ -131,6 +168,8 @@ def build(name):
         if cid in seen:
             errors.append(f"{label}: doppelte Karte")
         seen.add(cid)
+        if name in BALANCED:
+            check_balance(label, k)
         extra = all(isweb(d) or d in D.EXTRA for d, _ in src)
         out.append({**k, "id": cid, "src": src, "extra": extra})
     for o in c.opens:
@@ -140,6 +179,20 @@ def build(name):
             check_src(f"F{o['n']}", p["src"])
             check_numbers(f"F{o['n']}", p["t"], p["src"])
             check_words(f"F{o['n']}", p["t"], p["src"])
+    for q in c.quotes:
+        if q["topic"] not in tops:
+            errors.append(f"Zitat ohne Thema: {q['topic']}")
+        check_src("Zitat " + q["topic"], q["src"])
+        check_quote("Zitat " + q["topic"], q)
+        if q["kind"] == "quote":  # die Quellenangabe (Jahr, gedruckte Seite) wird nicht geprueft
+            check_numbers("Zitat " + q["topic"], q["text"], [tuple(x) for x in q["src"]])
+    cids = {x["id"] for x in c.cases}
+    for x in c.cases:
+        check_src("Fall " + x["id"], x["src"])
+        check_numbers("Fall " + x["id"], x["text"], [tuple(y) for y in x["src"]])
+    for o in c.opens:
+        if o.get("case") and o["case"] not in cids:
+            errors.append(f"Frage {o['n']}: Fall {o['case']} gibt es nicht")
     for x in c.terms + c.people + c.timeline + c.traps:
         check_src(x.get("term") or x.get("name") or x.get("y") or x.get("title"), x["src"])
     figs = figs_mod.FIGS.get(name, [])
@@ -153,7 +206,7 @@ def build(name):
             cells = " ".join(x if isinstance(x, str) else x[0] for x in n.get("cells", []))
             check_numbers(lab, " ".join([n["text"], n.get("sub", ""), n.get("edge", ""), cells]), [tuple(x) for x in n["src"]])
             check_words(lab, n["text"], [tuple(x) for x in n["src"]])
-    data = dict(course=c.meta, figs=figs, chapters=c.chapters, topics=c.topics, cards=out, leitfragen=c.opens, people=c.people, terms=c.terms, timeline=c.timeline, traps=c.traps, more=D.MORE.get(name, []))
+    data = dict(course=c.meta, figs=figs, chapters=c.chapters, topics=c.topics, cards=out, leitfragen=c.opens, people=c.people, terms=c.terms, timeline=c.timeline, traps=c.traps, more=D.MORE.get(name, []), quotes=c.quotes, cases=c.cases)
     if name == "faelle":
         data["cases"] = mod.CASES
         data["sections"] = mod.SECTIONS
@@ -165,7 +218,7 @@ def build(name):
     (ROOT / f"site/data/{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(name, "Karten", len(out), "Themen", len(c.topics), "Fragen", len(c.opens))
 
-for n in ["recht", "matsi", "sopol", "sopole", "faelle", "orbe"]:
+for n in ["recht", "matsi", "sopol", "sopole", "faelle", "orbe", "ih"]:
     build(n)
 
 import links

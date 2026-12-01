@@ -361,6 +361,138 @@
    "pages": 4,
    "blank": [],
    "extra": false
+  },
+  "h1": {
+   "name": "Individualhilfe: Folien LV1",
+   "pages": 19,
+   "blank": [],
+   "extra": false
+  },
+  "h2": {
+   "name": "Individualhilfe: Folien LV2",
+   "pages": 12,
+   "blank": [],
+   "extra": false
+  },
+  "h34": {
+   "name": "Individualhilfe: Folien LV3 und 4",
+   "pages": 8,
+   "blank": [],
+   "extra": false
+  },
+  "h5": {
+   "name": "Individualhilfe: Folien LV5",
+   "pages": 20,
+   "blank": [],
+   "extra": false
+  },
+  "h6": {
+   "name": "Individualhilfe: Folien LV6",
+   "pages": 12,
+   "blank": [],
+   "extra": false
+  },
+  "h7": {
+   "name": "Individualhilfe: Folien LV7",
+   "pages": 10,
+   "blank": [],
+   "extra": false
+  },
+  "hpe": {
+   "name": "Text: Pantuček-Eisenbacher 2022, Grundlagen der Einzelfallhilfe",
+   "pages": 155,
+   "blank": [],
+   "extra": false,
+   "off": 3
+  },
+  "hgt": {
+   "name": "Text: Grunwald/Thiersch 2018, Lebensweltorientierung",
+   "pages": 13,
+   "blank": [],
+   "extra": false,
+   "off": 302
+  },
+  "hsc": {
+   "name": "Text: von Spiegel, Charakteristika der Handlungsstruktur",
+   "pages": 12,
+   "blank": [],
+   "extra": false,
+   "off": 23
+  },
+  "hsp": {
+   "name": "Text: von Spiegel, Situations- oder Problemanalyse",
+   "pages": 4,
+   "blank": [],
+   "extra": false,
+   "off": 113
+  },
+  "hat": {
+   "name": "Text: Attia 2016, Rassismustheoretische Perspektiven",
+   "pages": 8,
+   "blank": [],
+   "extra": false,
+   "off": 228
+  },
+  "hfx": {
+   "name": "Text: Falldarstellung Familie X (zu Attia)",
+   "pages": 3,
+   "blank": [],
+   "extra": false,
+   "off": 14
+  },
+  "hga": {
+   "name": "Text: Galuske, Multiperspektivische Fallarbeit",
+   "pages": 3,
+   "blank": [],
+   "extra": false
+  },
+  "hhe": {
+   "name": "Text: Heimgartner, Lebensweltorientierung",
+   "pages": 8,
+   "blank": [],
+   "extra": false
+  },
+  "hku": {
+   "name": "Text: Kupfer 2016, Ressourcenarbeit",
+   "pages": 8,
+   "blank": [],
+   "extra": false
+  },
+  "hne": {
+   "name": "Text: Nestmann 2008, Ressourcenarbeit",
+   "pages": 18,
+   "blank": [],
+   "extra": false
+  },
+  "hgh": {
+   "name": "Text: Gerull 2013, Hausbesuch",
+   "pages": 7,
+   "blank": [],
+   "extra": false
+  },
+  "hgd": {
+   "name": "Text: Gerull 2014, Dilemmata bei Hausbesuchen",
+   "pages": 7,
+   "blank": [],
+   "extra": false
+  },
+  "hmu": {
+   "name": "Text: Müller, Sozialpädagogisches Können",
+   "pages": 5,
+   "blank": [],
+   "extra": false
+  },
+  "hsv": {
+   "name": "Text: Schulz von Thun, Vier Seiten einer Nachricht",
+   "pages": 23,
+   "blank": [],
+   "extra": false
+  },
+  "hwa": {
+   "name": "Text: Watzlawick u. a., Axiome der Kommunikation",
+   "pages": 14,
+   "blank": [],
+   "extra": false
   }
  }
 }

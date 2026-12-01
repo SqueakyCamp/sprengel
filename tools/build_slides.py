@@ -74,7 +74,7 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         texts = {}
         blank = []
-        ocr = json.loads((ROOT / "source/gs" / GS.OCR[did]).read_text()) if did in GS.OCR else None
+        ocr = json.loads((ROOT / "source/gs" / GS.OCR[did]).read_text()) if did in GS.OCR and (ROOT / "source/gs" / GS.OCR[did]).exists() else None
         for i, page in enumerate(pdf):
             n = i + 1
             m = WIDTH / page.rect.width
@@ -91,7 +91,7 @@ def main():
             if min(s[::997]) > 245:
                 blank.append(n)
         (out / "text.bin").write_bytes(seal(json.dumps(texts, ensure_ascii=False).encode()))
-        manifest["docs"][did] = {"name": name, "pages": len(pdf), "blank": blank, "extra": did in GS.EXTRA}
+        manifest["docs"][did] = {"name": name, "pages": len(pdf), "blank": blank, "extra": did in GS.EXTRA, **({"off": GS.PAGEOFF[did]} if did in GS.PAGEOFF else {})}
         print(did, name, len(pdf), "blank:", blank, flush=True)
     (ROOT / "site/slides/manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
     print("MB", round(total / 1e6, 1))

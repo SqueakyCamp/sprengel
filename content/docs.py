@@ -56,8 +56,34 @@ DOCS = {
   "c9": ("2026 Teamteaching_Fall 9 Frau K..pdf", "Fall 9: Frau K.", False),
   "cu": ("2026_Übungsfall.pdf", "Übungsfall: Frau S.", False),
   "cb": ("BA_Fall_Sozialzentrum.pdf", "Fall Sozialzentrum: Frau A.", False),
+  # Individualhilfe (Magdalena Habringer), über other/Jakob am 01.12.2026. Folien LV1 bis LV7, dazu die Texte der LV.
+  "h1": ("IH_LV1.pdf", "Individualhilfe: Folien LV1", False),
+  "h2": ("IH_LV2.pdf", "Individualhilfe: Folien LV2", False),
+  "h34": ("IH_LV34.pdf", "Individualhilfe: Folien LV3 und 4", False),
+  "h5": ("IH_LV5.pdf", "Individualhilfe: Folien LV5", False),
+  "h6": ("IH_LV6.pdf", "Individualhilfe: Folien LV6", False),
+  "h7": ("IH_LV7.pdf", "Individualhilfe: Folien LV7", False),
+  "hpe": ("IH_Pantucek2022.pdf", "Text: Pantuček-Eisenbacher 2022, Grundlagen der Einzelfallhilfe", False),
+  "hgt": ("IH_GrunwaldThiersch_Kap20.pdf", "Text: Grunwald/Thiersch 2018, Lebensweltorientierung", False),
+  "hsc": ("IH_vSpiegelCharakteristika.pdf", "Text: von Spiegel, Charakteristika der Handlungsstruktur", False),
+  "hsp": ("IH_vSpiegel422.pdf", "Text: von Spiegel, Situations- oder Problemanalyse", False),
+  "hat": ("IH_Attia2016.pdf", "Text: Attia 2016, Rassismustheoretische Perspektiven", False),
+  "hfx": ("IH_FalldarstellungX.pdf", "Text: Falldarstellung Familie X (zu Attia)", False),
+  "hmu": ("IH_Mueller.pdf", "Text: Müller, Sozialpädagogisches Können", False),
+  "hga": ("IH_Galuske.pdf", "Text: Galuske, Multiperspektivische Fallarbeit", False),
+  "hwa": ("IH_Watzlawick.pdf", "Text: Watzlawick u. a., Axiome der Kommunikation", False),
+  "hsv": ("IH_SchulzvThun.pdf", "Text: Schulz von Thun, Vier Seiten einer Nachricht", False),
+  "hhe": ("IH_Heimgartner.pdf", "Text: Heimgartner, Lebensweltorientierung", False),
+  "hku": ("IH_Kupfer2016.pdf", "Text: Kupfer 2016, Ressourcenarbeit", False),
+  "hne": ("IH_Nestmann2008.pdf", "Text: Nestmann 2008, Ressourcenarbeit", False),
+  "hgh": ("IH_Gerull2013.pdf", "Text: Gerull 2013, Hausbesuch", False),
+  "hgd": ("IH_Gerull2014.pdf", "Text: Gerull 2014, Dilemmata bei Hausbesuchen", False),
 }
-OCR = {"zb": "bettinger.ocr.json", "zt": "talos.ocr.json"}
+OCR = {"zb": "bettinger.ocr.json", "zt": "talos.ocr.json",
+       "hmu": "IH_Mueller.ocr.json", "hga": "IH_Galuske.ocr.json", "hwa": "IH_Watzlawick.ocr.json", "hsv": "IH_SchulzvThun.ocr.json",
+       "hhe": "IH_Heimgartner.ocr.json", "hku": "IH_Kupfer2016.ocr.json", "hne": "IH_Nestmann2008.ocr.json", "hgd": "IH_Gerull2014.ocr.json"}
+# Gedruckte Seitenzahl = PDF-Seite + Versatz (nur fuer die Anzeige; Verweise nutzen die PDF-Seite).
+PAGEOFF = {"hpe": 3, "hgt": 302, "hsc": 23, "hsp": 113, "hat": 228, "hfx": 14}
 EXTRA = {k for k, v in DOCS.items() if v[2]}
 # Web-Zusatzquellen: key -> (Titel, URL)
 WEB = {
@@ -125,3 +151,8 @@ FIG[("w6", 6)] = "Arbeitslosenquote nach Ausbildung 2023 Pflichtschule 19,6 % Le
 FIG[("w7", 7)] = "Beratung Pflegegeldberatung Arbeitsrecht Ratgeber Musterbriefe Konsumentenschutz Handytarif-Rechner Brutto-Netto-Rechner Digibonus Bildungsgutschein Wohnen Steuer Pension Mutterschutz Karenz"
 FIG[("w9", 7)] = "Referenzbudgets Fixe Ausgaben Miete Betriebskosten Strom Heizung Öffentlicher Verkehr Telefon Internet Unregelmäßige Ausgaben Kleidung Möbel Gesundheit Soziale und kulturelle Teilhabe Haushaltsausgaben Nahrungsmittel Gesamtausgaben 1.878 Armutsgefährdungsschwelle 1.827"
 FIG[("w9", 18)] = "Neue Richtsätze für Familien minderjährige Personen Mindestsätze bei einem Kind 25 % bei zwei Kindern pro Kind 20 % bei drei Kindern 15 % bei vier Kindern 12,5 % bei fünf oder mehr Kindern 12 % Höchstsätze für das erste bis vierte Kind jeweils 25 % für das fünfte und jedes weitere Kind 12 %"
+# Individualhilfe: Bildfolien abgeschrieben.
+FIG[("h2", 11)] = "Beispiele schüttelt den Kopf und verlässt kommentarlos das Zimmer Anna, das Bier ist aus Hast du das Rezept verändert Sachebene Das Zimmer ist unordentlich Das Bier ist aus Das Essen ist anders als sonst Selbstkundgabe Die Mutter ist genervt oder geschockt von der Unordnung Sie mag keine Unordnung enttäuscht dass die Tochter sich nicht an Anweisungen hält Die Senderin ist aufmerksam und hat bemerkt dass es kein Getränk mehr gibt Sie hat Durst müde Abend beenden Die Person ist aufmerksam geschmackliche Veränderung des Essens bemerkt Beziehungsseite Mutter hält Tochter für einen faulen und unordentlichen Menschen Autorität enges Verhältnis Missbilligung ehrlich zeigt Senderin möchte umsorgt und bedient werden findet dass sie sich nicht um Nachschub kümmern sollte Zwischen der Person und dem Vater besteht ein gutes Verhältnis das es erlaubt offen die Meinung zu äußern Appellseite Sie möchte dass ihre Tochter das Zimmer aufräumt und sich an Anweisungen der Mutter hält Bring mir ein neues Bier Umsorge mich Verwende in Zukunft wieder das alte neue Rezept"
+FIG[("h5", 4)] = "Personalliste Fall Regner Organisation Krisenzentrum Sozialarbeiterin Presented Problem Konflikt von Paul mit seiner Mutter Name Alter Rolle Referenzsystem Kontakt Paul Regner Klient Mutter Hauptmieterin Schwester Vater Ex-Stiefvater Sozialarbeiterin Jugendamt Psychiater Kinder- und Jugendpsychiatrische Klinik Beratungslehrerin Klassenlehrerin Integrationslehrerin Schule Psychologin Hortlehrerin Hort Krisenreinrichtung"
+FIG[("h5", 5)] = "Fallraum Onkel Bruder Kollegin Vater Freundin Nachbar PartnerIn Mutter AMS-Berater Betreuerin Psych SozArb 2 Sozialamt Arzt KlientIn SozArb KlientIn-SozialarbeiterIn-Interaktionssystem Interventionsraum Fallraum"
+FIG[("h7", 5)] = "Anamnese bedeutet, eine Reihe von Fragen zu stellen Was weiß ich genau? (Und was nicht?) Woher und von wem weiß ich das? Wie kam es zu dem, was ich weiß? Welche Geschichte gibt es noch dazu? (Welche ist denkbar?)"

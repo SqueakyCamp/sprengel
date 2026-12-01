@@ -4,7 +4,7 @@
 const STORE = "sprengel.v1";
 const DAILY_GOAL = 60;
 const BOX_DAYS = [0, 1, 2, 4, 8, 16];
-const COURSE_IDS = ["matsi", "recht", "sopol", "sopole", "faelle", "geschichte", "orbe"];
+const COURSE_IDS = ["ih", "matsi", "recht", "sopol", "sopole", "faelle", "geschichte", "orbe"];
 // SoPol gibt es fuer zwei Studiengruppen mit eigenen Unterlagen: A (sopol) und E (sopole). Angezeigt wird die gewaehlte.
 const SOPOL_GROUPS = [["A", "sopol"], ["E", "sopole"]];
 const sopolId = () => S.sopolGroup === "E" ? "sopole" : "sopol";
@@ -14,12 +14,12 @@ const COURSE_DOCS = {
   geschichte: ["e", "a1", "a2", "eb", "rw", "t", "n", "zs", "z", "lf", "j"], matsi: ["msp", "msk"],
   recht: ["f2", "f3", "f4", "f5", "f6", "f7", "rv", "r2", "r3"], sopol: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "zb", "zf", "zn", "zt", "zw"],
   sopole: ["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w9", "wp", "zb"],
-  orbe: ["ob"], faelle: ["cr", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "cu", "cb"],
+  orbe: ["ob"], ih: ["h1", "h2", "h34", "h5", "h6", "h7", "hpe", "hgt", "hsc", "hsp", "hat", "hfx", "hmu", "hga", "hwa", "hsv", "hhe", "hku", "hne", "hgh", "hgd"], faelle: ["cr", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "cu", "cb"],
 };
-const NAV_LABEL = { geschichte: "Leitfragen", recht: "Fernlehre", matsi: "Fragen", sopol: "Kernfragen", sopole: "Kernfragen", orbe: "Fragen" };
+const NAV_LABEL = { geschichte: "Leitfragen", recht: "Fernlehre", matsi: "Fragen", sopol: "Kernfragen", sopole: "Kernfragen", orbe: "Fragen", ih: "Fragen" };
 const COURSE_LINE = {
   geschichte: "Leitfragen, Zeitstrahl, Personen", matsi: "WMS, Wohnen, Schulden", recht: "Fernlehren, Instanzen, Fristen",
-  sopol: "Gerechtigkeit, Sozialstaat, Arbeit, Vermögen, Klima, Gesundheit", sopole: "Umverteilung, Arbeitsmarkt, Sozialpartnerschaft, Armut", faelle: "11 Fälle nach dem Raster", orbe: "Berufsfelder, Einrichtungen, Altfragen",
+  sopol: "Gerechtigkeit, Sozialstaat, Arbeit, Vermögen, Klima, Gesundheit", sopole: "Umverteilung, Arbeitsmarkt, Sozialpartnerschaft, Armut", faelle: "11 Fälle nach dem Raster", orbe: "Berufsfelder, Einrichtungen, Altfragen", ih: "Methodisches Handeln, Kommunikation, Fall, LWO, Anamnese",
 };
 // Stufen: ein Berufsweg der Sozialen Arbeit in sechs Etappen, die Abstaende wachsen. Danach Ehrenstufen ohne Ende.
 const ETAPPEN = [
@@ -291,9 +291,10 @@ const ICONS = {
   fall: '<path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',
 };
 const docName = d => M.docs[d]?.name || d;
+const pageNo = (d, p) => p + (M.docs[d]?.off || 0); // Buecher: gedruckte Seite statt PDF-Seite anzeigen
 function chip(src) {
   if (src[0][0] === "@") { const w = WEB[src[0].slice(1)]; return `<a class="chip web" href="${esc(w.u)}" target="_blank" rel="noopener">Zusatzquelle: ${esc(w.t)}</a>`; }
-  return `<button class="chip" data-slide="${src[0]}:${src[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="1"/><path d="M12 18v3"/></svg>${esc(docName(src[0]))}, S. ${src[1]}</button>`;
+  return `<button class="chip" data-slide="${src[0]}:${src[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="1"/><path d="M12 18v3"/></svg>${esc(docName(src[0]))}, S. ${pageNo(src[0], src[1])}</button>`;
 }
 const uniq = src => { const seen = new Set(); return src.filter(s => { const k = s.join(":"); if (seen.has(k)) return false; seen.add(k); return true; }); };
 const chips = src => `<div class="chips">${uniq(src).map(chip).join("")}</div>`;
@@ -302,6 +303,20 @@ function context(t, shown = []) {
   const rest = uniq(t.src).filter(x => !have.has(x.join(":")));
   const tc = Object.values(CARD).filter(k => k.topic === t.id);
   return `<section class="context"><h3>${esc(t.title)}</h3><div class="era">${esc(ch.name)}${ch.span ? `, ${esc(ch.span)}` : ""}${tc.length ? `<br>${cardCount(tc)}` : ""}</div><p>${esc(t.text)}</p>${rest.length ? chips(rest) : ""}</section>`;
+}
+/* Zitate aus den Texten der LV (Wunsch 01.12.2026): eigener Block bei der Einordnung, in der Zusammenfassung und der Einfuehrung. */
+const quotesOf = (tid, c = D) => (c?.quotes || []).filter(q => q.topic === tid);
+function quoteBlock(q) {
+  if (q.kind === "read") return `<aside class="readmore"><b>Weiterlesen</b><p>${esc(q.text)}</p>${chips(q.src)}</aside>`;
+  return `<figure class="quote"><blockquote>${esc(q.text)}</blockquote><figcaption>${esc(q.who)}</figcaption>${chips(q.src)}</figure>`;
+}
+function quoteFor(tid) { // nach einer Karte: das am seltensten gezeigte Zitat des Themas, nicht jedes Mal
+  const qs = quotesOf(tid, DATA[topicOf(tid)?.course] || D); if (!qs.length) return "";
+  S.qs = S.qs || {};
+  const key = q => tid + ":" + qs.indexOf(q), q = [...qs].sort((a, b) => (S.qs[key(a)] || 0) - (S.qs[key(b)] || 0))[0], n = S.qs[key(q)] || 0;
+  if (n >= 2 && Math.random() < .5) return "";
+  S.qs[key(q)] = n + 1;
+  return quoteBlock(q);
 }
 const lfRefs = k => k.lf.length ? `<div class="lfrefs">Gehört zu ${esc(openName(DATA[k.course]))} ${k.lf.join(", ")}</div>` : "";
 const courseTag = cid => `<span class="ctag" style="--c:${DATA[cid].course.accent || "var(--petrol)"}">${esc(DATA[cid].course.short || "Geschichte")}</span>`;
@@ -359,6 +374,7 @@ function viewHub() {
   <div class="pad">
     <section class="section" style="margin-top:18px"><h2>Tagesaufträge</h2><ul class="quests">${q.pick.map(i => { const [k, goal, label] = QUESTS[i], n = Math.min(q.n[k] || 0, goal), done = q.done.includes(i); return `<li class="${done ? "done" : ""}"><span>${esc(label)}</span><b>${done ? "+15 XP" : `${n}/${goal}`}</b></li>`; }).join("")}</ul></section>
     ${backupNag()}
+    <section class="section"><h2>Aktuell</h2><div class="tiles">${tile("ih")}</div></section>
     <section class="section"><h2>Modul Grundsicherung</h2><div class="tiles">${MOD().map(tile).join("")}</div></section>
     <section class="section"><h2>Weitere Lehrveranstaltungen</h2><div class="tiles">${tile("orbe")}${tile("geschichte")}</div></section>
     <section class="section"><h2>Mehr zum Studium</h2><div class="tiles"><a class="tile ext" href="https://squeakycamp.github.io/sozialarbeitskarte/" target="_blank" rel="noopener" style="--c:#2E6B4F"><span class="tile-top"><b>Sozialarbeitskarte</b><em>öffnet neu ↗</em></span><span class="small">Wien-Karte sozialer Einrichtungen: wer was anbietet und wo</span></a></div></section>
@@ -399,6 +415,7 @@ function viewHome() {
   const firstOpen = D.chapters.findIndex((c, i) => !c.pending && pcts[i] < .8);
   const wrong = wrongCards([id]).length, modes = D.course.modes || [];
   const n = D.leitfragen.length, examN = id === "geschichte" ? 7 : Math.min(5, n);
+  const nextIntro = D.course.intro ? D.chapters.find(c => !c.pending && !introDone(c.id) && cardsIn(c.id).length) : null;
   const pl = planFor(D), bossReady = D.chapters.map(c => c.id).filter(ch => { const b = bossState(ch); return b && b.open && !b.beaten; });
   main.innerHTML = `
   <header class="hero"><div class="hero-in">
@@ -414,6 +431,8 @@ function viewHome() {
       <button class="start alt" data-run="10"><b>10 Min</b><span>15 Karten</span></button>
     </div>
     <div class="quick">
+      ${nextIntro ? `<button data-intro="${nextIntro.id}">Einführung: ${esc(nextIntro.name)}</button>` : ""}
+      ${(D.cases || []).length ? `<button data-run="caseexam">Fallprüfung: Fall lesen, offene Fragen</button>` : ""}
       ${wrong ? `<button data-run="wrong">Fehler üben (${wrong})</button>` : ""}
       ${D.course.exam ? `<button data-px-start>Prüfungsmodus (${D.course.exam.n} Fragen, ${D.course.exam.minutes} Min.)</button>` : ""}
       <button data-run="exam">${id === "geschichte" ? "Probeprüfung mit 7 Fragen" : `Probelauf mit ${examN} offenen Fragen`}</button>
@@ -605,6 +624,12 @@ function startRun(kind, opts = {}) {
     // Fehlen nur noch wenige Karten, kommen die offenen Fragen gleich mit, damit man nicht endlos Karten wiederholt.
     const nLf = !todo ? 1 : left <= 3 ? Math.min(todo, 4) : todo >= 3 ? 2 : 1;
     items = mixIn(pick(cards, left === 0 && todo ? 6 : 10), pickLf(nLf, opts.ch)); title = ch.name;
+  } else if (kind === "intro") {
+    items = introItems(opts.ch); title = "Einführung: " + chapterOf(opts.ch).name;
+  } else if (kind === "caseexam") {
+    const withQ = (D.cases || []).filter(x => D.leitfragen.some(l => l.case === x.id));
+    const cs = opts.id ? withQ.find(x => x.id === opts.id) : shuffle(withQ)[0];
+    if (cs) { items = D.leitfragen.filter(l => l.case === cs.id).slice(0, 5).map(l => ({ type: "open", id: "lf" + l.n, lf: [l.n], leit: l, exam: true })); title = "Fallprüfung: " + cs.title; }
   } else if (kind === "lf") {
     const lf = D.leitfragen.find(l => l.n === opts.n);
     items = pick(D.cards.filter(k => k.lf.includes(opts.n)), 6);
@@ -656,6 +681,7 @@ function startRun(kind, opts = {}) {
   if (!items.length) { location.hash = "#/"; return; }
   R = { kind, title, items, i: 0, xp: 0, right: 0, total: 0, combo: 0, bestCombo: 0, retry: new Set(), missed: [], examPts: [0, 0], stampsBefore: D ? stampCount() : 0, start: Date.now(), answered: false, state: {}, origin: D?.course.id, skipped: 0 };
   if (kind === "boss") { R.boss = opts.ch; R.lives = BOSS_LIVES; }
+  if (kind === "intro") R.introCh = opts.ch;
   document.body.classList.add("running");
   history.pushState({ run: 1 }, "", "#/fahrt");
   if (kind === "blitz") { R.end = Date.now() + 60000; R.timer = setInterval(blitzTick, 250); R.wrongList = []; }
@@ -693,6 +719,7 @@ function renderCard() {
   R.answered = false; R.state = {};
   window.scrollTo(0, 0);
   if (k.type === "open") return renderOpen(k);
+  if (k.type === "learn") return renderLearn(k);
   if (k.type === "stage1" || k.type === "stage2") return renderGap(k);
   const head = runHeader(k) + cardTag(k);
   if (k.type === "mc") {
@@ -787,18 +814,43 @@ function feedback(k, ok, gain, givenHtml) {
     <p class="q small">${esc(k.q)}</p><div class="given">${givenHtml}</div>
     <p class="why">${esc(k.why)}</p>
     ${chips(k.src)}
-    ${context(t, k.src)}
+    ${R.kind === "intro" ? "" : context(t, k.src) + quoteFor(k.topic)}
     ${l ? linkBox(l) : ""}
     ${lfRefs(k)}
     <div class="sticky"><button class="btn" data-next>${R.i + 1 < R.items.length && !(R.boss && R.lives <= 0) ? "Weiter" : "Ankommen"}</button></div></div>`;
   $(".btn[data-next]").focus({ preventScroll: true });
 }
+/* Einfuehrung (Wunsch 01.12.2026): das Kapitel Thema fuer Thema in der Reihenfolge der Unterlagen, nach jedem Input ein bis zwei Karten dazu. */
+const introKey = (ch, c = D) => c.course.id + ":" + ch;
+const introDone = (ch, c = D) => !!(S.intro || {})[introKey(ch, c)];
+const INTRO_TYPES = ["mc", "tf", "multi", "match", "ord", "bucket"];
+function introItems(ch, c = D) {
+  const tps = c.topics.filter(t => t.ch === ch), items = [];
+  tps.forEach((t, i) => {
+    items.push({ type: "learn", id: "learn-" + t.id, topic: t.id, lf: [], step: i + 1, steps: tps.length, first: i === 0 });
+    const cards = shuffle(c.cards.filter(k => k.topic === t.id && INTRO_TYPES.includes(k.type) && !k.extra)).sort((a, b) => (S.cards[a.id]?.box || 0) - (S.cards[b.id]?.box || 0));
+    items.push(...cards.slice(0, cards.length > 3 ? 2 : 1));
+  });
+  const lf = lfsIn(ch, c).find(l => canStage(l) && !lfDone(l, c));
+  if (lf) items.push(lfItem(lf, Math.max(1, Math.min(2, stageOf(lf, c) + 1))));
+  return items;
+}
+function renderLearn(k) {
+  const t = topicOf(k.topic), ch = chapterOf(t.ch), next = R.items[R.i + 1];
+  R.answered = true;
+  main.innerHTML = `<div class="run">${runHeader(k)}<div class="tag">Einführung: ${esc(ch.name)}, Thema ${k.step} von ${k.steps}</div>
+    <article class="learn">${k.first && ch.intro ? `<p class="learn-lead">${esc(ch.intro)}</p>` : ""}${k.first ? figsFor(ch.id, true) : ""}
+      <h2>${esc(t.title)}</h2><p>${esc(t.text)}</p>${chips(t.src)}${quotesOf(t.id).map(quoteBlock).join("")}</article>
+    <div class="sticky"><button class="btn" data-next>${!next ? "Ankommen" : next.type === "learn" ? "Nächstes Thema" : "Dazu üben"}</button></div></div>`;
+  $(".btn[data-next]").focus({ preventScroll: true });
+}
+const vignette = l => { const cs = l.case && (DATA[l.course].cases || []).find(x => x.id === l.case); return cs ? `<details class="vignette" open><summary>Fall: ${esc(cs.title)}</summary><p>${esc(cs.text)}</p>${chips(cs.src)}</details>` : ""; };
 function renderOpen(k) {
   const l = k.leit;
   const prev = R.state.text || "";
-  const label = k.caseStep ? `${esc(k.cs.title)}, Schritt ${k.sec.n} von 6: ${esc(k.sec.title)}` : k.exam ? `Probeprüfung, Frage ${R.i + 1} von ${R.items.length}` : `${esc(openName(DATA[l.course]))} ${l.n} frei beantworten`;
+  const label = k.caseStep ? `${esc(k.cs.title)}, Schritt ${k.sec.n} von 6: ${esc(k.sec.title)}` : R.kind === "caseexam" ? `Fallprüfung, Frage ${R.i + 1} von ${R.items.length}` : k.exam ? `Probeprüfung, Frage ${R.i + 1} von ${R.items.length}` : `${esc(openName(DATA[l.course]))} ${l.n} frei beantworten`;
   main.innerHTML = `<div class="run">${runHeader(k)}<div class="tag">${label}</div>
-    <p class="q">${esc(l.q)}</p>
+    ${k.caseStep ? "" : R.kind === "caseexam" && R.i > 0 ? vignette(l).replace(" open>", ">") : vignette(l)}<p class="q">${esc(l.q)}</p>
     ${k.caseStep ? chips([[k.cs.doc, 1], ["cr", 1]]) : ""}
     <textarea id="mine" placeholder="${k.exam ? "Schreib deine Antwort wie in der Prüfung." : "Stichworte tippen oder im Kopf antworten."}">${esc(prev)}</textarea>
     <div class="grow"></div><div style="margin-top:12px"><button class="btn" data-reveal>Antwort aufdecken</button>${skipBtn()}</div></div>`;
@@ -865,7 +917,7 @@ const lensBadge = p => p.lens ? `<span class="lens ${p.lens}">${p.lens === "rech
 function revealOpen(k) {
   const l = k.leit, mine = $("#mine")?.value.trim();
   R.state.mine = mine;
-  main.innerHTML = `<div class="run">${runHeader(k)}<div class="tag">${k.caseStep ? `${esc(k.cs.title)}: ${esc(k.sec.title)}` : `${esc(openName(DATA[l.course]))} ${l.n}`}</div><p class="q small">${esc(l.q)}</p>
+  main.innerHTML = `<div class="run">${runHeader(k)}<div class="tag">${k.caseStep ? `${esc(k.cs.title)}: ${esc(k.sec.title)}` : `${esc(openName(DATA[l.course]))} ${l.n}`}</div>${k.caseStep ? "" : vignette(l).replace(" open>", ">")}<p class="q small">${esc(l.q)}</p>
     ${mine ? `<div class="mine">${esc(mine)}</div>` : ""}
     ${l.gist ? `<p class="gist">${esc(l.gist)}</p>` : ""}
     ${l.note ? `<div class="note">${esc(l.note)}</div>` : ""}
@@ -907,6 +959,7 @@ function renderArrive() {
     if (rec) { R.xp += 15; addXp(15, id); bonus = `<p style="margin-top:14px"><b>Neuer Rekord.</b> +15 XP</p>`; }
   }
   const bossWon = R.boss && R.lives > 0 && R.i >= R.items.length;
+  if (R.introCh && R.i >= R.items.length) { S.intro = S.intro || {}; S.intro[introKey(R.introCh)] = dayKey(); }
   if (bossWon) { const first = !S.boss[R.boss]; S.boss[R.boss] = dayKey(); const g = first ? 60 : 20; R.xp += g; addXp(g, D.course.id); }
   save();
   const r = R, newStamps = D ? stampCount() - r.stampsBefore : 0, today = S.days[dayKey()] || 0;
@@ -921,12 +974,12 @@ function renderArrive() {
     <div class="reading">${r.missed.map(k => `<div class="item"><h3>${esc(k.q)}</h3><p><b>${esc(rightText(k))}</b></p><p class="small">${esc(k.why)}</p>${chips(k.src)}</div>`).join("")}</div></section>` : "";
   const examLine = r.examPts[1] ? `<div><b>${Math.round(r.examPts[0] / r.examPts[1] * 100)} %</b><span>der Punkte genannt</span></div>` : "";
   const oneLf = r.kind === "open" && r.items[0]?.leit && !r.items[0].caseStep ? `#/${r.items[0].leit.course}/lf/${r.items[0].leit.n}` : null;
-  const back = oneLf ? oneLf : ["mix", "wrongmix", "plan"].includes(r.kind) ? "#/" : r.kind.startsWith("pf") ? `#/${D.course.id}/lf` : r.boss ? `#/${D.course.id}/stoff/${r.boss}` : "#/" + (D?.course.id || "");
+  const back = oneLf ? oneLf : ["mix", "wrongmix", "plan"].includes(r.kind) ? "#/" : r.kind.startsWith("pf") ? `#/${D.course.id}/lf` : r.boss || r.introCh ? `#/${D.course.id}/stoff/${r.boss || r.introCh}` : "#/" + (D?.course.id || "");
   const caseId = r.items[0]?.cs?.id;
   endRun();
   history.replaceState(null, "", "#/angekommen");
-  const head = r.boss ? (bossWon ? "Boss besiegt" : "Knapp daneben") : r.kind === "pfexam" ? "Simulation fertig" : r.kind === "exam" ? "Probeprüfung fertig" : r.kind === "blitz" ? `${r.right} richtig` : "Angekommen";
-  const again = oneLf ? `<button class="btn" data-go="${oneLf}">Zur Frage${r.items[0].type !== "open" && canStage(r.items[0].leit) && stageOf(r.items[0].leit) >= +r.items[0].type.slice(-1) ? ", nächste Stufe" : ""}</button>` : caseId ? `<button class="btn" data-go="#/faelle/fall/${caseId}">Zur Akte</button>` : r.boss ? (bossWon ? `<button class="btn" data-go="#/${D.course.id}/stoff/${r.boss}">Zum Kapitel</button>` : `<button class="btn" data-boss="${r.boss}">Nochmal antreten</button>`)
+  const head = r.introCh ? "Einführung geschafft" : r.boss ? (bossWon ? "Boss besiegt" : "Knapp daneben") : r.kind === "pfexam" ? "Simulation fertig" : r.kind === "exam" ? "Probeprüfung fertig" : r.kind === "blitz" ? `${r.right} richtig` : "Angekommen";
+  const again = r.introCh ? `<button class="btn" data-ch-run="${r.introCh}">Kapitel weiter üben</button>` : oneLf ? `<button class="btn" data-go="${oneLf}">Zur Frage${r.items[0].type !== "open" && canStage(r.items[0].leit) && stageOf(r.items[0].leit) >= +r.items[0].type.slice(-1) ? ", nächste Stufe" : ""}</button>` : caseId ? `<button class="btn" data-go="#/faelle/fall/${caseId}">Zur Akte</button>` : r.boss ? (bossWon ? `<button class="btn" data-go="#/${D.course.id}/stoff/${r.boss}">Zum Kapitel</button>` : `<button class="btn" data-boss="${r.boss}">Nochmal antreten</button>`)
     : r.kind === "plan" ? `<button class="btn" data-plan="${D.course.id}">Weiter nach Plan</button>` : `<button class="btn" data-run="${r.kind === "mix" ? "mix" : r.kind === "pfexam" ? "pfexam" : r.kind === "blitz" ? "blitz" : "5"}">Noch eine Runde</button>`;
   main.innerHTML = `<div class="pad arrive"><h1>${head}</h1>
     ${r.boss ? `<div class="boss-res ${bossWon ? "won" : ""}"><span class="boss-medal">${bossWon ? "★" : "♥"}</span><p>${bossWon ? `„${esc(chapterOf(r.boss).name)}“ trägt jetzt einen goldenen Stempel auf deiner Linie.` : `${r.right} von ${r.items.length} Karten geschafft, dann waren die Herzen weg. Die Karten von eben kommen in deinen Wiederholungen wieder.`}</p></div>` : ""}
@@ -1177,10 +1230,10 @@ function viewChapter(id) {
   const hasCards = cardsIn(id).length > 0;
   main.innerHTML = `<div class="pad"><button class="back" data-go="#/${cid}/stoff">Stoff</button>
     <h1 class="h1" style="margin-top:6px">${esc(c.name)}</h1><p class="lead">${esc(c.span)}, ${Math.round(chapterPct(id) * 100)} % gelernt<br>${cardCount(cardsIn(id))}${lfs.length ? `<br>${lfs.filter(l => lfDone(l)).length} von ${lfs.length} ${esc(lfs.length === 1 ? openName() : D.course.openNamePl || "Leitfragen")} bis zum Lückentext geschafft` : ""}</p>
-    <div class="pcta">${hasCards ? `<button class="btn" data-ch-run="${id}">${cid === "geschichte" ? "Diese Station üben" : "Dieses Kapitel üben"}</button>` : ""}${chapterDocs(c).map(([d, p], i) => `<button class="btn ghost" data-slide="${d}:${p}">${i ? `${esc(docName(d))}, S. ${p}` : `Dokument öffnen, S. ${p}`}</button>`).join("")}${c.book ? `<button class="btn ghost" data-slide="j:${c.book}">Im Zusatztext lesen</button>` : ""}</div>
+    <div class="pcta">${hasCards && cid !== "faelle" ? `<button class="btn ${introDone(id) ? "ghost" : ""}" data-intro="${id}">${introDone(id) ? "Einführung wiederholen" : "Einführung: Input und Quiz im Wechsel"}</button>` : ""}${hasCards ? `<button class="btn ${introDone(id) || cid === "faelle" ? "" : "ghost"}" data-ch-run="${id}">${cid === "geschichte" ? "Diese Station üben" : "Dieses Kapitel üben"}</button>` : ""}${chapterDocs(c).map(([d, p], i) => `<button class="btn ghost" data-slide="${d}:${p}">${i ? `${esc(docName(d))}, S. ${pageNo(d, p)}` : `Dokument öffnen, S. ${pageNo(d, p)}`}</button>`).join("")}${c.book ? `<button class="btn ghost" data-slide="j:${c.book}">Im Zusatztext lesen</button>` : ""}</div>
     ${bossPanel(id)}
     ${lfs.length ? `<section class="section"><h2>${esc(D.course.openNamePl || "Leitfragen")} dazu</h2><ol class="lflist" style="margin-top:0">${lfs.map(l => `<li class="${stamped(l.n) ? "done" : ""}"><button data-go="#/${cid}/lf/${l.n}"><span class="n">${l.n}</span><span>${esc(l.q)}${l.group && D.course.groupedLf ? `<small>${esc(l.group)}</small>` : ""}</span></button></li>`).join("")}</ol></section>` : ""}
-    <section class="section"><h2>Zusammenfassung</h2>${figsFor(id, true)}<div class="reading">${tp.map(t => context(t)).join("")}</div></section></div>`;
+    <section class="section"><h2>Zusammenfassung</h2>${figsFor(id, true)}<div class="reading">${tp.map(t => context(t) + quotesOf(t.id).map(quoteBlock).join("")).join("")}</div></section></div>`;
 }
 function bossPanel(ch) {
   const b = bossState(ch); if (!b) return "";
@@ -1303,7 +1356,7 @@ function closeSlide() {
 }
 function slideChrome(inner, hasBar = true) {
   const n = M.docs[V.doc].pages;
-  viewerEl.innerHTML = `<div class="v-top"><div class="ttl"><b>${esc(docName(V.doc))}</b><small>Seite ${V.page} von ${n}</small></div><button data-v-close aria-label="Folie schließen">×</button></div>
+  viewerEl.innerHTML = `<div class="v-top"><div class="ttl"><b>${esc(docName(V.doc))}</b><small>${M.docs[V.doc]?.off ? `Buchseite ${pageNo(V.doc, V.page)}, PDF-Seite ${V.page} von ${n}` : `Seite ${V.page} von ${n}`}</small></div><button data-v-close aria-label="Folie schließen">×</button></div>
     <div class="v-body ${V.zoom ? "zoom" : ""}">${inner}</div>
     ${hasBar ? `<div class="v-bar"><button data-v-prev ${V.page <= 1 ? "disabled" : ""} aria-label="Vorherige Seite">Zurück</button><button data-v-mode aria-pressed="${V.mode === "text"}">Text</button><button data-v-zoom aria-pressed="${V.zoom}">Zoom</button><button data-v-next ${V.page >= n ? "disabled" : ""} aria-label="Nächste Seite">Vor</button></div>` : ""}`;
 }
@@ -1399,6 +1452,7 @@ document.addEventListener("click", e => {
   if (has("data-go")) { if (R) quitRun(); go(a("data-go")); return; }
   if (has("data-run")) { startRun(a("data-run")); return; }
   if (has("data-ch-run")) { startRun("chapter", { ch: a("data-ch-run") }); return; }
+  if (has("data-intro")) { startRun("intro", { ch: a("data-intro") }); return; }
   if (has("data-lf-tab")) { lfTab[D.course.id] = a("data-lf-tab"); viewLf(); return; }
   if (has("data-pf-run")) { startRun("pf", { block: a("data-pf-run") }); return; }
   if (has("data-pf-one")) { startRun("pf", { one: a("data-pf-one") }); return; }
@@ -1559,7 +1613,7 @@ window.addEventListener("popstate", () => {
     if (id === "geschichte") Object.assign(c.course, { short: "Geschichte", openNamePl: "Leitfragen", modes: ["blitz"], lineTitle: c.course.name, ranks: GESCH_RANKS });
     if (id === "recht") c.course.groupedLf = true;
     (c.figs || []).forEach(f => { f.course = id; FIG[f.id] = f; });
-    c.topics.forEach(t => { TOPIC[t.id] = t; });
+    c.topics.forEach(t => { TOPIC[t.id] = t; t.course = id; });
     c.chapters.forEach(ch => { CHAPTER[ch.id] = ch; });
     c.cards.forEach(k => { k.course = id; CARD[k.id] = k; });
     c.leitfragen.forEach(l => { l.course = id; });
