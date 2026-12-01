@@ -1,9 +1,9 @@
 from dsl import Course
-c = Course("sopol", name="Sozialpolitik, Gruppe A", short="SoPol", term="WS 2026/27", lecturer="Dominik Klaus, Maddalena Lamura",
+c = Course("sopol", name="Sozialpolitik, Gruppe A, B", short="SoPol", term="WS 2026/27", lecturer="Dominik Klaus, Maddalena Lamura",
            exams=[dict(id="p", label="Prüfung", date="2026-11-30")], accent="#8C2F39", lineTitle="Die Einheiten", stopWord="Einheit",
            openName="Kernfrage", openNamePl="Kernfragen", openLead="Die Präsentationen sind das Relevanteste. Beantworte die Fragen frei, vergleiche danach mit den Punkten von den Folien.",
            ranks=[[0,"Wohlfahrtsneuling"],[100,"Flötenrichter*in"],[250,"Zeitungsleser*in"],[500,"Regime-Kenner*in"],[850,"Umverteiler*in"],[1300,"Marienthal-Forscher*in"],[1900,"Armutskonferenz"],[2700,"Gini-Profi"],[3700,"Sozialbericht"],[5000,"Policy-Analyst*in"],[6500,"Sozialstaatsarchitekt*in"],[8500,"Sozialminister*in"]],
-           modes=["chains","blitz"], source="Gruppe A: Präsentationen der Einheiten 1 bis 8 und der Wiederholung. Namen von Wissenschafter*innen werden nicht abgefragt. Zusatztexte und Webseiten sind als Zusatz gekennzeichnet und kommen seltener. Der Armut-Gastvortrag hat keine Folien und ist nicht direkt prüfungsrelevant.",
+           modes=["chains","blitz"], source="Gruppe A, B (gleiche Inhalte): Präsentationen der Einheiten 1 bis 8 und der Wiederholung. Namen von Wissenschafter*innen werden nicht abgefragt. Zusatztexte und Webseiten sind als Zusatz gekennzeichnet und kommen seltener. Der Armut-Gastvortrag hat keine Folien und ist nicht direkt prüfungsrelevant.",
            upcoming="Der Prüfungsstoff ist vollständig, die Folien der Wiederholung sind eingearbeitet.", group="A")
 CH,T,MC,TF,ORD,MATCH,MULTI,BUCKET,CHAIN,CALC,OPEN,TERM,TRAP,TL,PERSON = c.CH,c.T,c.MC,c.TF,c.ORD,c.MATCH,c.MULTI,c.BUCKET,c.CHAIN,c.CALC,c.OPEN,c.TERM,c.TRAP,c.TL,c.PERSON
 

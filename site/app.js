@@ -4,22 +4,23 @@
 const STORE = "sprengel.v1";
 const DAILY_GOAL = 60;
 const BOX_DAYS = [0, 1, 2, 4, 8, 16];
-const COURSE_IDS = ["ih", "matsi", "recht", "sopol", "sopole", "faelle", "geschichte", "orbe"];
-// SoPol gibt es fuer zwei Studiengruppen mit eigenen Unterlagen: A (sopol) und E (sopole). Angezeigt wird die gewaehlte.
-const SOPOL_GROUPS = [["A", "sopol"], ["E", "sopole"]];
-const sopolId = () => S.sopolGroup === "E" ? "sopole" : "sopol";
+const COURSE_IDS = ["ih", "matsi", "recht", "sopol", "sopolc", "sopole", "faelle", "geschichte", "orbe"];
+// SoPol gibt es fuer drei Paare von Studiengruppen mit eigenen Unterlagen: A, B (sopol), C, D (sopolc), E, F (sopole).
+// Gespeichert wird der erste Buchstabe in S.sopolGroup, angezeigt das Paar. Sichtbar ist nur der gewaehlte Kurs.
+const SOPOL_GROUPS = [["A", "sopol", "A, B"], ["C", "sopolc", "C, D"], ["E", "sopole", "E, F"]];
+const sopolId = () => (SOPOL_GROUPS.find(g => g[0] === S.sopolGroup) || SOPOL_GROUPS[0])[1];
 const MOD = () => ["matsi", "recht", sopolId(), "faelle"];
 const ACTIVE = () => COURSE_IDS.filter(id => !SOPOL_GROUPS.some(g => g[1] === id) || id === sopolId());
 const COURSE_DOCS = {
   geschichte: ["e", "a1", "a2", "eb", "rw", "t", "n", "zs", "z", "lf", "j"], matsi: ["msp", "msk"],
   recht: ["f2", "f3", "f4", "f5", "f6", "f7", "rv", "r2", "r3"], sopol: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "zb", "zf", "zn", "zt", "zw"],
-  sopole: ["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w9", "wp", "zb"],
+  sopole: ["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w9", "wp", "zb"], sopolc: ["m1", "m2", "m3", "m4", "m5", "m6", "m7"],
   orbe: ["ob"], ih: ["h1", "h2", "h34", "h5", "h6", "h7", "hpe", "hgt", "hsc", "hsp", "hat", "hfx", "hmu", "hga", "hwa", "hsv", "hhe", "hku", "hne", "hgh", "hgd"], faelle: ["cr", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "cu", "cb"],
 };
-const NAV_LABEL = { geschichte: "Leitfragen", recht: "Fernlehre", matsi: "Fragen", sopol: "Kernfragen", sopole: "Kernfragen", orbe: "Fragen", ih: "Fragen" };
+const NAV_LABEL = { geschichte: "Leitfragen", recht: "Fernlehre", matsi: "Fragen", sopol: "Kernfragen", sopolc: "Kernfragen", sopole: "Kernfragen", orbe: "Fragen", ih: "Fragen" };
 const COURSE_LINE = {
   geschichte: "Leitfragen, Zeitstrahl, Personen", matsi: "WMS, Wohnen, Schulden", recht: "Fernlehren, Instanzen, Fristen",
-  sopol: "Gerechtigkeit, Sozialstaat, Arbeit, Vermögen, Klima, Gesundheit", sopole: "Umverteilung, Arbeitsmarkt, Sozialpartnerschaft, Armut", faelle: "11 Fälle nach dem Raster", orbe: "Berufsfelder, Einrichtungen, Altfragen", ih: "Methodisches Handeln, Kommunikation, Fall, LWO, Anamnese",
+  sopol: "Gerechtigkeit, Sozialstaat, Arbeit, Vermögen, Klima, Gesundheit", sopole: "Umverteilung, Arbeitsmarkt, Sozialpartnerschaft, Armut", sopolc: "Gerechtigkeit, Wohlfahrtsstaaten, Armut, Familie, Vermögen, Klima", faelle: "11 Fälle nach dem Raster", orbe: "Berufsfelder, Einrichtungen, Altfragen", ih: "Methodisches Handeln, Kommunikation, Fall, LWO, Anamnese",
 };
 // Stufen: ein Berufsweg der Sozialen Arbeit in sechs Etappen, die Abstaende wachsen. Danach Ehrenstufen ohne Ende.
 const ETAPPEN = [
@@ -374,7 +375,7 @@ function viewHub() {
   <div class="pad">
     <section class="section" style="margin-top:18px"><h2>Tagesaufträge</h2><ul class="quests">${q.pick.map(i => { const [k, goal, label] = QUESTS[i], n = Math.min(q.n[k] || 0, goal), done = q.done.includes(i); return `<li class="${done ? "done" : ""}"><span>${esc(label)}</span><b>${done ? "+15 XP" : `${n}/${goal}`}</b></li>`; }).join("")}</ul></section>
     ${backupNag()}
-    <section class="section"><h2>Aktuell</h2><div class="tiles">${tile("ih")}</div></section>
+    <section class="section"><h2>Aktuell</h2><div class="tiles">${tile("ih")}${sopolId() === "sopolc" && dayKey() <= "2026-12-03" ? tile("sopolc") : ""}</div></section>
     <section class="section"><h2>Modul Grundsicherung</h2><div class="tiles">${MOD().map(tile).join("")}</div></section>
     <section class="section"><h2>Weitere Lehrveranstaltungen</h2><div class="tiles">${tile("orbe")}${tile("geschichte")}</div></section>
     <section class="section"><h2>Mehr zum Studium</h2><div class="tiles"><a class="tile ext" href="https://squeakycamp.github.io/sozialarbeitskarte/" target="_blank" rel="noopener" style="--c:#2E6B4F"><span class="tile-top"><b>Sozialarbeitskarte</b><em>öffnet neu ↗</em></span><span class="small">Wien-Karte sozialer Einrichtungen: wer was anbietet und wo</span></a></div></section>
@@ -405,7 +406,7 @@ function examBlock(ex) {
   return `<form class="exam-pick" data-exam-form><label for="exd"><b>Prüfungstermin</b> (die Abstände der Wiederholung richten sich danach)</label><div class="row"><input id="exd" name="d" type="date"><button class="btn small">Speichern</button></div></form>`;
 }
 function groupSwitch() {
-  return `<div class="grp" role="group" aria-label="Deine SoPol-Gruppe"><span>Deine Gruppe</span>${SOPOL_GROUPS.map(([g, cid]) => `<button data-go="#/${cid}" aria-pressed="${D.course.id === cid}">Gruppe ${g}<small>${esc(DATA[cid].course.lecturer)}</small></button>`).join("")}</div>`;
+  return `<div class="grp" role="group" aria-label="Deine SoPol-Gruppe"><span>Deine Gruppe</span>${SOPOL_GROUPS.map(([g, cid, label]) => `<button data-go="#/${cid}" aria-pressed="${D.course.id === cid}" aria-label="Gruppe ${label}, ${esc(DATA[cid].course.lecturer)}">${label}<small>${esc(DATA[cid].course.lecturer)}</small></button>`).join("")}</div>`;
 }
 function viewHome() {
   if (D.course.id === "faelle") return viewCases();

@@ -493,6 +493,48 @@
    "pages": 14,
    "blank": [],
    "extra": false
+  },
+  "m1": {
+   "name": "SoPol C, D: Einheit 1",
+   "pages": 15,
+   "blank": [],
+   "extra": false
+  },
+  "m2": {
+   "name": "SoPol C, D: Einheit 2",
+   "pages": 27,
+   "blank": [],
+   "extra": false
+  },
+  "m3": {
+   "name": "SoPol C, D: Einheit 3",
+   "pages": 26,
+   "blank": [],
+   "extra": false
+  },
+  "m4": {
+   "name": "SoPol C, D: Einheit 4",
+   "pages": 20,
+   "blank": [],
+   "extra": false
+  },
+  "m5": {
+   "name": "SoPol C, D: Einheit 5",
+   "pages": 26,
+   "blank": [],
+   "extra": false
+  },
+  "m6": {
+   "name": "SoPol C, D: Einheit 6",
+   "pages": 28,
+   "blank": [],
+   "extra": false
+  },
+  "m7": {
+   "name": "SoPol C, D: Einheit 7",
+   "pages": 25,
+   "blank": [],
+   "extra": false
   }
  }
 }

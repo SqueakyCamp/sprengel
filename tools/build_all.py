@@ -93,7 +93,7 @@ def check_quote(label, q):
         (errors if q["kind"] == "quote" else soft).append(f"{label}: {len(miss)}/{len(words)} Woerter fehlen {miss[:8]} :: {q['text'][:70]}")
 
 # Seit 01.12.2026: Antwortoptionen gleich ausfuehrlich, die richtige darf nicht durch Laenge oder Klammer-Erklaerung auffallen.
-BALANCED = {"ih"}
+BALANCED = {"ih", "sopolc"}
 def check_balance(label, k):
     if k["type"] == "mc":
         r, w = k["right"], k["wrong"]
@@ -218,7 +218,7 @@ def build(name):
     (ROOT / f"site/data/{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(name, "Karten", len(out), "Themen", len(c.topics), "Fragen", len(c.opens))
 
-for n in ["recht", "matsi", "sopol", "sopole", "faelle", "orbe", "ih"]:
+for n in ["recht", "matsi", "sopol", "sopolc", "sopole", "faelle", "orbe", "ih"]:
     build(n)
 
 import links

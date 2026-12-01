@@ -586,7 +586,7 @@ a.tile.ext { text-decoration: none; color: inherit; }
 .grp { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 .grp { align-items: stretch; }
 .grp > span { flex-basis: 100%; font-size: .9rem; color: var(--on-petrol-soft); }
-.grp button { flex: 1 1 0; min-width: 120px; min-height: 44px; padding: 7px 12px; border-radius: 10px; border: 0; font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+.grp button { flex: 1 1 0; min-width: 92px; min-height: 44px; padding: 7px 12px; border-radius: 10px; border: 0; font: inherit; font-weight: 700; text-align: left; cursor: pointer;
   background: transparent; color: var(--on-petrol); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-petrol) 45%, transparent); }
 .grp button small { display: block; font-weight: 400; font-size: .8rem; opacity: .85; }
 .grp button[aria-pressed="true"] { background: var(--on-petrol); color: var(--petrol); box-shadow: none; }

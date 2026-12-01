@@ -3,12 +3,12 @@ Eigene Kurs-id `sopole`; in der App als Gruppe E neben Gruppe A (`sopol`) wählb
 Quellen: Folien der Einheiten I bis VII und IX/X (Einheit VIII fehlt in der Lieferung) und die Zusammenfassung der vier Prüfungstexte (`wp`).
 Namen von Wissenschafter*innen werden nicht abgefragt (Wunsch vom 29.11.2026); die Pflichttexte tragen den Namen nur im Thementitel zur Orientierung."""
 from dsl import Course
-c = Course("sopole", name="Sozialpolitik, Gruppe E", short="SoPol", term="WS 2026/27", lecturer="Norman Wagner",
+c = Course("sopole", name="Sozialpolitik, Gruppe E, F", short="SoPol", term="WS 2026/27", lecturer="Norman Wagner",
            exams=[], accent="#8C2F39", lineTitle="Die Einheiten", stopWord="Einheit",
            openName="Kernfrage", openNamePl="Kernfragen", openLead="Die Folien und die Zusammenfassung der Prüfungstexte sind die Grundlage. Beantworte die Fragen frei, vergleiche danach mit den Punkten.",
            ranks=[[0,"Wohlfahrtsneuling"],[100,"Zeitungsleser*in"],[250,"Umverteiler*in"],[500,"Steuerprofi"],[850,"Arbeitsmarktkenner*in"],[1300,"Betriebsrät*in"],[1900,"Sozialpartner*in"],[2700,"Armutskonferenz"],[3700,"Sozialbericht"],[5000,"Policy-Analyst*in"],[6500,"Sozialstaatsarchitekt*in"],[8500,"Sozialminister*in"]],
            modes=["chains","blitz"], group="E",
-           source="Gruppe E: Folien von Norman Wagner (Einheiten I bis VII sowie IX und X) und die Zusammenfassung der vier Prüfungstexte. Einheit VIII war nicht dabei. Namen von Wissenschafter*innen werden nicht abgefragt.",
+           source="Gruppe E, F (gleiche Inhalte): Folien von Norman Wagner (Einheiten I bis VII sowie IX und X) und die Zusammenfassung der vier Prüfungstexte. Einheit VIII war nicht dabei. Namen von Wissenschafter*innen werden nicht abgefragt.",
            upcoming="Einheit VIII fehlt noch. Den Prüfungstermin der Gruppe E kannst du unten selbst eintragen.")
 CH,T,MC,TF,ORD,MATCH,MULTI,BUCKET,CHAIN,OPEN,TERM,TRAP = c.CH,c.T,c.MC,c.TF,c.ORD,c.MATCH,c.MULTI,c.BUCKET,c.CHAIN,c.OPEN,c.TERM,c.TRAP
 
@@ -595,6 +595,6 @@ for t,x,s in [
  ("Klassismus","Diskriminierung aufgrund der sozialen oder ökonomischen Position.",[("wp",4)]),
 ]: TERM(t,x,s)
 
-TRAP("Gruppe A und Gruppe E: andere Schwerpunkte","Gruppe E hat andere Folien als Gruppe A. Arbeitslosengeld und Notstandshilfe stimmen inhaltlich überein (55 %, 92 bis 95 %). Die Gerechtigkeitsprinzipien sind anders gefasst: Gruppe E nennt Leistungs-, Bedarfs-, Gleichheits- und Statusprinzip, Gruppe A Bedarfs-, Leistungs- und Besitzstandsgerechtigkeit. Lerne für deine Prüfung die Begriffe deiner Gruppe.",[("w2",10),("s2",4)])
+TRAP("Gruppe A, B und Gruppe E, F: andere Schwerpunkte","Gruppe E, F hat andere Folien als Gruppe A, B. Arbeitslosengeld und Notstandshilfe stimmen inhaltlich überein (55 %, 92 bis 95 %). Die Gerechtigkeitsprinzipien sind anders gefasst: Gruppe E, F nennt Leistungs-, Bedarfs-, Gleichheits- und Statusprinzip, Gruppe A, B (wie auch C, D) Bedarfs-, Leistungs- und Besitzstandsgerechtigkeit. Lerne für deine Prüfung die Begriffe deiner Gruppe.",[("w2",10),("s2",4),("m2",5)])
 TRAP("Armutsgefährdung: 15,9 % oder 14,3 %?","Die Folie zur Messung nennt 1.441.000 Armutsgefährdete, 15,9 %. Die Grafik „Wer ist armutsgefährdet?“ beruht auf EU-SILC 2024 und nennt als österreichischen Durchschnitt 14,3 %. Die Werte stammen aus verschiedenen Erhebungsjahren.",[("w9",4),("w9",5)])
 TRAP("Langzeitarbeitslos ist nicht langzeitbeschäftigungslos","Langzeitbeschäftigungslos ist man ab 1 Jahr, auch wenn zwischendurch Kurse lagen. Bei der Langzeitarbeitslosigkeit unterbricht schon eine Kursmaßnahme die Dauer. Nicht verwechseln.",[("w5",13)])
