@@ -399,10 +399,10 @@
    "extra": false
   },
   "hpe": {
-   "name": "Text: Pantuček-Eisenbacher 2022, Grundlagen der Einzelfallhilfe",
+   "name": "Zusatztext (nicht Pflicht): Pantuček-Eisenbacher 2022, Grundlagen der Einzelfallhilfe",
    "pages": 155,
    "blank": [],
-   "extra": false,
+   "extra": true,
    "off": 3
   },
   "hgt": {
@@ -427,10 +427,10 @@
    "off": 113
   },
   "hat": {
-   "name": "Text: Attia 2016, Rassismustheoretische Perspektiven",
+   "name": "Zusatztext (nicht Pflicht): Attia 2016, Rassismustheoretische Perspektiven",
    "pages": 8,
    "blank": [],
-   "extra": false,
+   "extra": true,
    "off": 228
   },
   "hfx": {
@@ -447,10 +447,10 @@
    "extra": false
   },
   "hhe": {
-   "name": "Text: Heimgartner, Lebensweltorientierung",
+   "name": "Zusatztext (nicht Pflicht): Heimgartner, Lebensweltorientierung",
    "pages": 8,
    "blank": [],
-   "extra": false
+   "extra": true
   },
   "hku": {
    "name": "Text: Kupfer 2016, Ressourcenarbeit",
@@ -471,10 +471,10 @@
    "extra": false
   },
   "hgd": {
-   "name": "Text: Gerull 2014, Dilemmata bei Hausbesuchen",
+   "name": "Zusatztext (nicht Pflicht): Gerull 2014, Dilemmata und Paradoxien bei Hausbesuchen",
    "pages": 7,
    "blank": [],
-   "extra": false
+   "extra": true
   },
   "hmu": {
    "name": "Text: Müller, Sozialpädagogisches Können",

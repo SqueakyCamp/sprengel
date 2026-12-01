@@ -4,7 +4,9 @@ hwa, hsv, hhe, hku, hne, hgh, hgd) ergänzen: als Zitat-Blöcke (QUOTE), Verweis
 Grunwald/Thiersch: nur Kapitel 20 Lebensweltorientierung ist ganz relevant (Wunsch 01.12.2026), daher nur dieses Kapitel als Dokument.
 Regeln ab 01.12.2026: Antwortoptionen gleich ausführlich (Build prüft BALANCED), nichts Organisatorisches (Prüfungsmodus, Punkte,
 Gruppeneinteilung) in Fragen oder Inhalten. Weitere Einheiten (Ressourcenarbeit, Soziale Diagnostik, Case Management, Hausbesuch)
-kommen noch: Kapitel mit pending=True. Lösungspunkte der Fallfragen sind von Claude aus Folien und Texten abgeleitet."""
+kommen noch: Kapitel mit pending=True.
+Am 01.12.2026 (zweite Lieferung): Attia, Heimgartner, Gerull 2014 und Pantuček-Eisenbacher sind nicht Pflicht (EXTRA in docs.py),
+die übrigen Texte sind in ih_texte.py großzügig eingearbeitet; Ressourcenarbeit und Hausbesuch laufen vorerst nur über die Texte. Lösungspunkte der Fallfragen sind von Claude aus Folien und Texten abgeleitet."""
 from dsl import Course
 c = Course("ih", name="Individualhilfe", short="Individualhilfe", term="WS 2026/27", lecturer="Magdalena Habringer",
            exams=[dict(id="a", label="Prüfung", date="2026-12-15")], accent="#5B3A8C", lineTitle="Der Hilfeprozess", stopWord="Station",
@@ -12,7 +14,7 @@ c = Course("ih", name="Individualhilfe", short="Individualhilfe", term="WS 2026/
            openLead="Offene Fragen, viele davon zu einem konkreten Fall wie Alina Stein oder Sabine. Die Lösungspunkte sind aus Folien und Texten abgeleitet, nicht von der Vortragenden.",
            ranks=[[0, "Erstkontakt"], [80, "Anamnese"], [200, "Fallverstehen"], [400, "Hilfeplan"], [700, "Koproduktion"], [1100, "Fallführung"],
                   [1700, "Multiperspektive"], [2500, "Tripelmandat"], [3500, "Lebensweltblick"], [5000, "Social Case Work"]],
-           modes=["blitz"], source="Folien der ILV Individualhilfe (Magdalena Habringer, WS 2026/27) und die Texte der LV. Zitate stammen wörtlich aus den Texten; die Lösungspunkte der offenen Fragen hat Claude aus diesen Unterlagen abgeleitet.")
+           modes=["blitz"], source="Folien der ILV Individualhilfe (Magdalena Habringer, WS 2026/27) und die Texte der LV. Laut Vortragender sind alle Texte prüfungsrelevant außer Attia, Heimgartner, Gerull 2014 und Pantuček-Eisenbacher; Karten nur aus diesen vier sind als Zusatz markiert. Zitate stammen wörtlich aus den Texten; die Lösungspunkte der offenen Fragen hat Claude aus diesen Unterlagen abgeleitet.")
 CH, T, MC, TF, ORD, MATCH, MULTI, BUCKET, CHAIN, OPEN, TERM, TRAP = c.CH, c.T, c.MC, c.TF, c.ORD, c.MATCH, c.MULTI, c.BUCKET, c.CHAIN, c.OPEN, c.TERM, c.TRAP
 QUOTE, READ, CASE, INTRO = c.QUOTE, c.READ, c.CASE, c.INTRO
 
@@ -25,10 +27,10 @@ CH("i6", "Multiperspektivische Fallarbeit", "LV5", "Fall von, für, mit; Sabine;
 CH("i7", "Rassismuskritische Fallarbeit", "LV6, Text Attia", "Fall erster und zweiter Ordnung, Othering", ["h6", "hat", "hfx"])
 CH("i8", "Lebensweltorientierung", "LV6", "Thiersch: Handlungsprinzipien, gelingenderer Alltag", ["h6", "hgt", "hhe"])
 CH("i9", "Anamnese", "LV7", "Sammeln, Fragen, Arbeitsregeln nach Müller", ["h7", "hmu"])
-CH("i10", "Ressourcenarbeit", "kommt noch", "Texte Kupfer und Nestmann liegen schon bei", ["hku", "hne"], pending=True)
+CH("i10", "Ressourcenarbeit", "Texte Kupfer und Nestmann", "Ressourcen, Verlustspiralen, Fritz M.; Folien kommen noch", ["hku", "hne"])
 CH("i11", "Soziale Diagnostik, Intervention, Evaluation", "kommt noch", "Netzwerkkarte, Zeitbalken, Inklusionschart, Ecomap", [], pending=True)
 CH("i12", "Case Management", "kommt noch", "", [], pending=True)
-CH("i13", "Hausbesuch", "kommt noch", "Texte Gerull 2013 und 2014 liegen schon bei", ["hgh", "hgd"], pending=True)
+CH("i13", "Hausbesuch", "Text Gerull 2013", "Anlässe, Freiwilligkeit, Dilemmata, Standards; Folien kommen noch", ["hgh", "hgd"])
 
 # ---------------------------------------------------------------- Fälle (Vignetten aus den Unterlagen)
 CASE("alina", "Alina Stein", "Alina Stein ist 36 Jahre alt, wohnt im 23. Bezirk und hat eine 12-jährige Tochter, Nicole. Mit dem Kindesvater Tom lebt sie seit etwa 4 Jahren in einer Fernbeziehung; er lebt in Berlin und kommt alle paar Wochen nach Wien. Sie ist seit etwa 2 Jahren arbeitslos und lebt von der Notstandshilfe. Von Beruf ist sie Grafikdesignerin und war etwa 10 Jahre als Grafikerin tätig; durch die Pandemie hat sie ihren Job verloren. Sie sagt von sich, dass sie nicht gut alleine sein kann und gerne ein Gläschen zum Runterkommen trinkt. Es fällt ihr schwer, in der Früh aufzustehen, und so kommt ihre Tochter häufig zu spät oder gar nicht in die Schule.", [("h34", 8), ("h5", 19)])
@@ -381,7 +383,7 @@ OPEN(10, "Fallfragen Familie X", "Welche Probleme erkennt Attia in der Falldarst
     ("Er orientalisiert: Der Vater wird als „Orientale“ rassialisiert, Vater und Sohn dämonisiert, Mutter und Tochter als Opfer viktimisiert.", [("hat", 5)]),
     ("Rassismuserfahrungen der Kinder und des Vaters werden vernachlässigt.", [("hat", 2), ("hat", 6)]),
     ("Gegenmittel: eigene Verstrickungen reflektieren und Beratungsstellen oder Selbstorganisationen mit Rassismus-Expertise einbeziehen.", [("hat", 5), ("hat", 7)]),
-], "i7", note=NOTE, case="familiex")
+], "i7", note=NOTE + " Der Text von Attia ist laut Vortragender kein Pflichttext; die Frage bleibt als Übung zur rassismuskritischen Fallarbeit der Folien.", case="familiex")
 OPEN(11, "Fallfragen Alina Stein", "Wie würdest du im Fall Alina Stein lebensweltorientiert arbeiten? Beziehe dich auf die Handlungsprinzipien nach Thiersch.", "Gelingenderer Alltag; Alltag, Ressourcen, Sozialraum, Prävention, Regionalisierung; nicht kolonialisieren.", [
     ("Ziel ist kein perfekter Alltag, sondern ein Ringen um Optionen für einen gelingenderen Alltag mit Alina und Nicole.", [("h6", 3)]),
     ("Alltagsorientierung: von Alinas Deutungs- und Handlungsmustern ausgehen und gemeinsam am Alltag arbeiten, etwa am Morgen und Schulweg.", [("h6", 6), ("h34", 8)]),
@@ -435,3 +437,6 @@ READ("ih-anamfragen", "Müller unterscheidet beim Herantasten an einen Fall zwei
 READ("ih-anamregeln", "Zur 4. Regel präzisiert Müller den alten Grundsatz „Anfangen, wo der Klient steht“: Es gehe darum, dort anzufangen, wo ich annehme, dass der andere mich stehen sieht, bei seinen Erwartungen, Wünschen und Befürchtungen.", [("hmu", 3)])
 QUOTE("ih-vierseiten", "[...] daß ein und dieselbe Nachricht stets viele Botschaften gleichzeitig enthält. Dies ist eine Grundtatsache des Lebens, um die wir als Sender und Empfänger nicht herumkommen.", [("hsv", 2)], "Schulz von Thun, Miteinander reden 1")
 QUOTE("ih-vierseiten", "Allgemein gesagt: In jeder Nachricht steckt ein Stück Selbstoffenbarung des Senders.", [("hsv", 2)], "Schulz von Thun, Miteinander reden 1")
+
+import ih_texte
+ih_texte.add(c)

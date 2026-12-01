@@ -1,6 +1,6 @@
 # Sprengel
 
-Mobiles Lernzentrum fuer das Studium Soziale Arbeit, statisch auf GitHub Pages. LVs: Geschichte der Sozialen Arbeit, ORBE (Orientierung und Berufsfelder) und das Modul Grundsicherung (Materielle Sicherung, Recht, Sozialpolitik, Fallwerkstatt). Uebergreifend: XP, Level, Streak, Tagesauftraege, Abzeichen, Exkurse.
+Mobiles Lernzentrum fuer das Studium Soziale Arbeit, statisch auf GitHub Pages. LVs (dazu Individualhilfe und SoPol in drei Gruppen, siehe unten): Geschichte der Sozialen Arbeit, ORBE (Orientierung und Berufsfelder) und das Modul Grundsicherung (Materielle Sicherung, Recht, Sozialpolitik, Fallwerkstatt). Uebergreifend: XP, Level, Streak, Tagesauftraege, Abzeichen, Exkurse.
 
 - `content/geschichte.py`: alle Lerninhalte (Karten, Themen, 26 Leitfragen, Zeitstrahl, Stolperfallen), jede Aussage mit Folienverweis `("doc", seite)`.
 - `tools/build_content.py`: baut `site/data/geschichte.json` und prueft Verweise. Jede Zahl in Antwort oder Erklaerung muss auf einer zitierten Seite stehen, sonst bricht der Build ab.
@@ -90,3 +90,10 @@ Regeln:
 - App: Zitat-Blöcke (`quoteBlock`, Papier-Design) in der Zusammenfassung, der Einführung und nach Karten (`quoteFor`, nicht jedes Mal). „Einführung“ je Kapitel (`startRun("intro")`, `renderLearn`): Thema für Thema Input, dann 1 bis 2 Karten, am Ende eine offene Frage als Lückentext; erledigt in `S.intro`. Gilt für alle LVs außer Fälle; der Hero-Button nur bei `course.intro`. „Fallprüfung“ (`caseexam`): ein Fall, seine offenen Fragen frei beantworten. Hub zeigt Individualhilfe unter „Aktuell“.
 - Regeln ab 01.12.2026 (gelten für neue LVs): Antwortoptionen gleich ausführlich, keine Erklärung oder Klammer nur in der richtigen Antwort (Build-Prüfung `BALANCED`, neue Kurse dort eintragen). Organisatorisches (Prüfungsmodus, Punkte, Gruppen, Termine) nie als Inhalt oder Frage, außer ausdrücklich gewünscht.
 - Noch ausstehend (Kapitel `pending`): Ressourcenarbeit, Soziale Diagnostik/Intervention/Evaluation, Case Management, Hausbesuch. Lösungspunkte der offenen Fragen sind von Claude abgeleitet (`NOTE`).
+
+## SoPol Gruppe C, D und Pflichttexte Individualhilfe (01.12.2026, zweite Lieferung über other/Jakob)
+
+- Gruppen heißen jetzt paarweise: A, B (`sopol`), C, D (`sopolc`), E, F (`sopole`); jeweils gleiche Inhalte. App: `SOPOL_GROUPS` = [Schlüssel, Kurs, Anzeige]; `S.sopolGroup` speichert weiter nur den ersten Buchstaben. Umschalter zeigt drei Knöpfe.
+- `content/sopolc.py`: Clara Moder, 7 Einheiten (Kapitel `mo1` bis `mo7`, Themen `cd-`), Dokumente `m1` bis `m7` = das gelieferte Sammel-PDF „pdf24_zusammengefügt“, je Einheit getrennt (Seite = Folie). Prüfung laut Folie 03.12.2026, steht in `exams`; bis dahin zeigt der Hub die Gruppe C, D unter „Aktuell“, wenn sie gewählt ist. Textgrundlagen und Podcasts der Einheiten waren nicht dabei. Diagrammwerte abgelesen in `docs.FIG` (als „rund“). `sopolc` steht in `BALANCED`.
+- Individualhilfe: Laut Vortragender sind Attia (`hat`), Heimgartner (`hhe`), Gerull 2014 (`hgd`) und Pantuček-Eisenbacher (`hpe`) nicht Pflicht: in `docs.DOCS` als Zusatz (EXTRA) markiert, Karten nur aus ihnen zählen nicht zum Fortschritt. Alle übrigen Texte müssen gelesen und verstanden sein: `content/ih_texte.py` arbeitet Müller, Galuske, von Spiegel, Watzlawick, Schulz von Thun, Grunwald/Thiersch, Kupfer, Nestmann und Gerull 2013 ein (offene Fragen 16 bis 21, Fall Fritz M.). Kapitel Ressourcenarbeit (`i10`) und Hausbesuch (`i13`) sind freigeschaltet und laufen vorerst nur über die Texte; wenn Folien kommen, ergänzen.
+- `build_slides.py <id>` verschlüsselt neu (neue Nonces); wenn sich nur Name oder Zusatz-Flag ändert, danach die Bilddateien per `git checkout -- site/slides/<id>` zurücksetzen und nur das Manifest committen.
