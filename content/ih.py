@@ -6,7 +6,9 @@ Regeln ab 01.12.2026: Antwortoptionen gleich ausführlich (Build prüft BALANCED
 Gruppeneinteilung) in Fragen oder Inhalten. Weitere Einheiten (Ressourcenarbeit, Soziale Diagnostik, Case Management, Hausbesuch)
 kommen noch: Kapitel mit pending=True.
 Am 01.12.2026 (zweite Lieferung): Attia, Heimgartner, Gerull 2014 und Pantuček-Eisenbacher sind nicht Pflicht (EXTRA in docs.py),
-die übrigen Texte sind in ih_texte.py großzügig eingearbeitet; Ressourcenarbeit und Hausbesuch laufen vorerst nur über die Texte. Lösungspunkte der Fallfragen sind von Claude aus Folien und Texten abgeleitet."""
+die übrigen Texte sind in ih_texte.py großzügig eingearbeitet; Ressourcenarbeit und Hausbesuch laufen vorerst nur über die Texte. Lösungspunkte der Fallfragen sind von Claude aus Folien und Texten abgeleitet.
+Am 14.12.2026: Folien LV8 (Hausbesuch) und LV9 (Soziale Diagnostik, Ressourcen) in ih_lv89.py; das waren die letzten Einheiten,
+Case Management kam nicht und ist entfernt. Mail der Lektorin: geprüft wird nur, was in der LV vorkam."""
 from dsl import Course
 c = Course("ih", name="Individualhilfe", short="Individualhilfe", term="WS 2026/27", lecturer="Magdalena Habringer",
            exams=[dict(id="a", label="Prüfung", date="2026-12-15")], accent="#5B3A8C", lineTitle="Der Hilfeprozess", stopWord="Station",
@@ -27,10 +29,9 @@ CH("i6", "Multiperspektivische Fallarbeit", "LV5", "Fall von, für, mit; Sabine;
 CH("i7", "Rassismuskritische Fallarbeit", "LV6, Text Attia", "Fall erster und zweiter Ordnung, Othering", ["h6", "hat", "hfx"])
 CH("i8", "Lebensweltorientierung", "LV6", "Thiersch: Handlungsprinzipien, gelingenderer Alltag", ["h6", "hgt", "hhe"])
 CH("i9", "Anamnese", "LV7", "Sammeln, Fragen, Arbeitsregeln nach Müller", ["h7", "hmu"])
-CH("i10", "Ressourcenarbeit", "Texte Kupfer und Nestmann", "Ressourcen, Verlustspiralen, Fritz M.; Folien kommen noch", ["hku", "hne"])
-CH("i11", "Soziale Diagnostik, Intervention, Evaluation", "kommt noch", "Netzwerkkarte, Zeitbalken, Inklusionschart, Ecomap", [], pending=True)
-CH("i12", "Case Management", "kommt noch", "", [], pending=True)
-CH("i13", "Hausbesuch", "Text Gerull 2013", "Anlässe, Freiwilligkeit, Dilemmata, Standards; Folien kommen noch", ["hgh", "hgd"])
+CH("i13", "Hausbesuch", "LV8, Text Gerull 2013", "Definition, Anlässe, Planung, Durchführung, unangenehme Situationen", ["h8", "hgh", "hgd"])
+CH("i11", "Soziale Diagnostik", "LV9", "Vier Prinzipien nach Heiner, Anwendung, Vor- und Nachteile, Verfahren", ["h9"])
+CH("i10", "Ressourcenarbeit", "LV9, Texte Kupfer und Nestmann", "Ressourcenperspektive, fünf Bausteine, Alina Stein, Fritz M.", ["h9", "hku", "hne"])
 
 # ---------------------------------------------------------------- Fälle (Vignetten aus den Unterlagen)
 CASE("alina", "Alina Stein", "Alina Stein ist 36 Jahre alt, wohnt im 23. Bezirk und hat eine 12-jährige Tochter, Nicole. Mit dem Kindesvater Tom lebt sie seit etwa 4 Jahren in einer Fernbeziehung; er lebt in Berlin und kommt alle paar Wochen nach Wien. Sie ist seit etwa 2 Jahren arbeitslos und lebt von der Notstandshilfe. Von Beruf ist sie Grafikdesignerin und war etwa 10 Jahre als Grafikerin tätig; durch die Pandemie hat sie ihren Job verloren. Sie sagt von sich, dass sie nicht gut alleine sein kann und gerne ein Gläschen zum Runterkommen trinkt. Es fällt ihr schwer, in der Früh aufzustehen, und so kommt ihre Tochter häufig zu spät oder gar nicht in die Schule.", [("h34", 8), ("h5", 19)])
@@ -438,5 +439,6 @@ READ("ih-anamregeln", "Zur 4. Regel präzisiert Müller den alten Grundsatz „A
 QUOTE("ih-vierseiten", "[...] daß ein und dieselbe Nachricht stets viele Botschaften gleichzeitig enthält. Dies ist eine Grundtatsache des Lebens, um die wir als Sender und Empfänger nicht herumkommen.", [("hsv", 2)], "Schulz von Thun, Miteinander reden 1")
 QUOTE("ih-vierseiten", "Allgemein gesagt: In jeder Nachricht steckt ein Stück Selbstoffenbarung des Senders.", [("hsv", 2)], "Schulz von Thun, Miteinander reden 1")
 
-import ih_texte
+import ih_lv89, ih_texte
+ih_lv89.add(c)  # Folien LV8 und LV9 (14.12.2026), vor den Texten, damit die Folienthemen vorne stehen
 ih_texte.add(c)

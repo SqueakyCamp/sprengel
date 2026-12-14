@@ -71,6 +71,8 @@ DOCS = {
   "h5": ("IH_LV5.pdf", "Individualhilfe: Folien LV5", False),
   "h6": ("IH_LV6.pdf", "Individualhilfe: Folien LV6", False),
   "h7": ("IH_LV7.pdf", "Individualhilfe: Folien LV7", False),
+  "h8": ("IH_LV8.pdf", "Individualhilfe: Folien LV8 (Hausbesuch)", False),
+  "h9": ("IH_LV9.pdf", "Individualhilfe: Folien LV9 (Soziale Diagnostik, Ressourcen)", False),
   "hpe": ("IH_Pantucek2022.pdf", "Zusatztext (nicht Pflicht): Pantuček-Eisenbacher 2022, Grundlagen der Einzelfallhilfe", True),
   "hgt": ("IH_GrunwaldThiersch_Kap20.pdf", "Text: Grunwald/Thiersch 2018, Lebensweltorientierung", False),
   "hsc": ("IH_vSpiegelCharakteristika.pdf", "Text: von Spiegel, Charakteristika der Handlungsstruktur", False),

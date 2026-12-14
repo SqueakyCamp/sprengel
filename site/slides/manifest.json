@@ -535,6 +535,18 @@
    "pages": 25,
    "blank": [],
    "extra": false
+  },
+  "h8": {
+   "name": "Individualhilfe: Folien LV8 (Hausbesuch)",
+   "pages": 11,
+   "blank": [],
+   "extra": false
+  },
+  "h9": {
+   "name": "Individualhilfe: Folien LV9 (Soziale Diagnostik, Ressourcen)",
+   "pages": 13,
+   "blank": [],
+   "extra": false
   }
  }
 }
