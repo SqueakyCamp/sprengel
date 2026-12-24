@@ -4,7 +4,7 @@
 const STORE = "sprengel.v1";
 const DAILY_GOAL = 60;
 const BOX_DAYS = [0, 1, 2, 4, 8, 16];
-const COURSE_IDS = ["ih", "matsi", "recht", "sopol", "sopolc", "sopole", "faelle", "geschichte", "orbe"];
+const COURSE_IDS = ["wsre", "ih", "matsi", "recht", "sopol", "sopolc", "sopole", "faelle", "geschichte", "orbe", "beratung"];
 // SoPol gibt es fuer drei Paare von Studiengruppen mit eigenen Unterlagen: A, B (sopol), C, D (sopolc), E, F (sopole).
 // Gespeichert wird der erste Buchstabe in S.sopolGroup, angezeigt das Paar. Sichtbar ist nur der gewaehlte Kurs.
 const SOPOL_GROUPS = [["A", "sopol", "A, B"], ["C", "sopolc", "C, D"], ["E", "sopole", "E, F"]];
@@ -15,12 +15,15 @@ const COURSE_DOCS = {
   geschichte: ["e", "a1", "a2", "eb", "rw", "t", "n", "zs", "z", "lf", "j"], matsi: ["msp", "msk"],
   recht: ["f2", "f3", "f4", "f5", "f6", "f7", "rv", "r2", "r3"], sopol: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "zb", "zf", "zn", "zt", "zw"],
   sopole: ["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w9", "wp", "zb"], sopolc: ["m1", "m2", "m3", "m4", "m5", "m6", "m7"],
+  wsre: ["y1", "y2", "y3", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "vz", "vx"],
+  beratung: ["bg", "be", "bi", "bf", "bm", "bp", "bc", "bs", "ke", "kz", "ka", "ks", "kk", "br"],
   orbe: ["ob"], ih: ["h1", "h2", "h34", "h5", "h6", "h7", "hpe", "hgt", "hsc", "hsp", "hat", "hfx", "hmu", "hga", "hwa", "hsv", "hhe", "hku", "hne", "hgh", "hgd"], faelle: ["cr", "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "cu", "cb"],
 };
-const NAV_LABEL = { geschichte: "Leitfragen", recht: "Fernlehre", matsi: "Fragen", sopol: "Kernfragen", sopolc: "Kernfragen", sopole: "Kernfragen", orbe: "Fragen", ih: "Fragen" };
+const NAV_LABEL = { geschichte: "Leitfragen", recht: "Fernlehre", matsi: "Fragen", sopol: "Kernfragen", sopolc: "Kernfragen", sopole: "Kernfragen", orbe: "Fragen", ih: "Fragen", wsre: "Kernfragen", beratung: "Reflexion" };
 const COURSE_LINE = {
   geschichte: "Leitfragen, Zeitstrahl, Personen", matsi: "WMS, Wohnen, Schulden", recht: "Fernlehren, Instanzen, Fristen",
   sopol: "Gerechtigkeit, Sozialstaat, Arbeit, Vermögen, Klima, Gesundheit", sopole: "Umverteilung, Arbeitsmarkt, Sozialpartnerschaft, Armut", sopolc: "Gerechtigkeit, Wohlfahrtsstaaten, Armut, Familie, Vermögen, Klima", faelle: "11 Fälle nach dem Raster", orbe: "Berufsfelder, Einrichtungen, Altfragen", ih: "Methodisches Handeln, Kommunikation, Fall, LWO, Anamnese",
+  wsre: "Recherche, Zitieren, Exposé, Schreiben, KI", beratung: "Gesprächsphasen, Fragen, Feedback, schwierige Gespräche",
 };
 // Stufen: ein Berufsweg der Sozialen Arbeit in sechs Etappen, die Abstaende wachsen. Danach Ehrenstufen ohne Ende.
 const ETAPPEN = [
@@ -375,9 +378,9 @@ function viewHub() {
   <div class="pad">
     <section class="section" style="margin-top:18px"><h2>Tagesaufträge</h2><ul class="quests">${q.pick.map(i => { const [k, goal, label] = QUESTS[i], n = Math.min(q.n[k] || 0, goal), done = q.done.includes(i); return `<li class="${done ? "done" : ""}"><span>${esc(label)}</span><b>${done ? "+15 XP" : `${n}/${goal}`}</b></li>`; }).join("")}</ul></section>
     ${backupNag()}
-    <section class="section"><h2>Aktuell</h2><div class="tiles">${tile("ih")}${sopolId() === "sopolc" && dayKey() <= "2026-12-03" ? tile("sopolc") : ""}</div></section>
+    <section class="section"><h2>Aktuell</h2><div class="tiles">${tile("wsre")}${tile("ih")}${sopolId() === "sopolc" && dayKey() <= "2026-12-03" ? tile("sopolc") : ""}</div></section>
     <section class="section"><h2>Modul Grundsicherung</h2><div class="tiles">${MOD().map(tile).join("")}</div></section>
-    <section class="section"><h2>Weitere Lehrveranstaltungen</h2><div class="tiles">${tile("orbe")}${tile("geschichte")}</div></section>
+    <section class="section"><h2>Weitere Lehrveranstaltungen</h2><div class="tiles">${tile("orbe")}${tile("geschichte")}${tile("beratung")}</div></section>
     <section class="section"><h2>Mehr zum Studium</h2><div class="tiles"><a class="tile ext" href="https://squeakycamp.github.io/sozialarbeitskarte/" target="_blank" rel="noopener" style="--c:#2E6B4F"><span class="tile-top"><b>Sozialarbeitskarte</b><em>öffnet neu ↗</em></span><span class="small">Wien-Karte sozialer Einrichtungen: wer was anbietet und wo</span></a></div></section>
   </div>`;
 }
@@ -400,6 +403,7 @@ function viewNet() {
 
 /* ---------- Startseite einer Lehrveranstaltung ---------- */
 function examBlock(ex) {
+  if (D.course.noExam) return `<p class="small" style="color:var(--on-petrol-soft);margin-top:8px">Keine Prüfung in dieser LV. Lern, was dich interessiert.</p>`;
   const exText = ex ? (ex.left > 1 ? `Noch ${ex.left} Tage bis zur Prüfung` : ex.left === 1 ? "Morgen ist Prüfung" : ex.left === 0 ? "Heute ist Prüfung. Viel Erfolg!" : "Die Prüfung ist vorbei") : "";
   if (ex) return `<p class="small" style="color:var(--on-petrol-soft);margin-top:8px">${esc(exText)}</p>`;
   if (D.course.exams?.length) return `<div class="exam-pick"><b>Wann schreibst du die Prüfung?</b><div class="row">${D.course.exams.map(e => `<button class="btn small" data-exam="${e.id}">${esc(e.label)}, ${e.date.slice(8)}.${e.date.slice(5, 7)}.</button>`).join("")}</div></div>`;
@@ -436,7 +440,7 @@ function viewHome() {
       ${(D.cases || []).length ? `<button data-run="caseexam">Fallprüfung: Fall lesen, offene Fragen</button>` : ""}
       ${wrong ? `<button data-run="wrong">Fehler üben (${wrong})</button>` : ""}
       ${D.course.exam ? `<button data-px-start>Prüfungsmodus (${D.course.exam.n} Fragen, ${D.course.exam.minutes} Min.)</button>` : ""}
-      <button data-run="exam">${id === "geschichte" ? "Probeprüfung mit 7 Fragen" : `Probelauf mit ${examN} offenen Fragen`}</button>
+      <button data-run="exam">${id === "geschichte" ? "Probeprüfung mit 7 Fragen" : D.course.noExam ? `${examN} Reflexionsfragen` : `Probelauf mit ${examN} offenen Fragen`}</button>
       ${modes.includes("blitz") ? `<button data-run="blitz">Blitzrunde${S.blitz[id] ? ` (Rekord ${S.blitz[id]})` : ""}</button>` : ""}
       ${modes.includes("chains") ? `<button data-run="chains">Fallketten</button>` : ""}
       ${modes.includes("rechner") ? `<button data-run="calc">WMS-Rechner</button>` : ""}
@@ -649,7 +653,7 @@ function startRun(kind, opts = {}) {
   } else if (kind === "exam") {
     const n = D.course.id === "geschichte" ? 7 : Math.min(5, D.leitfragen.length);
     items = shuffle(D.leitfragen).slice(0, n).map(l => ({ type: "open", id: "lf" + l.n, lf: [l.n], leit: l, exam: true }));
-    title = "Probeprüfung";
+    title = D.course.noExam ? "Reflexion" : "Probeprüfung";
   } else if (kind === "pf") {
     const pool = pfCards().filter(k => !opts.block || k.pf === opts.block);
     items = opts.one ? pool.filter(k => k.id === opts.one) : spread(shuffle(pool).sort((a, b) => (S.cards[a.id]?.box || 0) - (S.cards[b.id]?.box || 0)).slice(0, 15));
@@ -849,11 +853,11 @@ const vignette = l => { const cs = l.case && (DATA[l.course].cases || []).find(x
 function renderOpen(k) {
   const l = k.leit;
   const prev = R.state.text || "";
-  const label = k.caseStep ? `${esc(k.cs.title)}, Schritt ${k.sec.n} von 6: ${esc(k.sec.title)}` : R.kind === "caseexam" ? `Fallprüfung, Frage ${R.i + 1} von ${R.items.length}` : k.exam ? `Probeprüfung, Frage ${R.i + 1} von ${R.items.length}` : `${esc(openName(DATA[l.course]))} ${l.n} frei beantworten`;
+  const label = k.caseStep ? `${esc(k.cs.title)}, Schritt ${k.sec.n} von 6: ${esc(k.sec.title)}` : R.kind === "caseexam" ? `Fallprüfung, Frage ${R.i + 1} von ${R.items.length}` : k.exam ? `${D?.course?.noExam ? "Reflexion" : "Probeprüfung"}, Frage ${R.i + 1} von ${R.items.length}` : `${esc(openName(DATA[l.course]))} ${l.n} frei beantworten`;
   main.innerHTML = `<div class="run">${runHeader(k)}<div class="tag">${label}</div>
     ${k.caseStep ? "" : R.kind === "caseexam" && R.i > 0 ? vignette(l).replace(" open>", ">") : vignette(l)}<p class="q">${esc(l.q)}</p>
     ${k.caseStep ? chips([[k.cs.doc, 1], ["cr", 1]]) : ""}
-    <textarea id="mine" placeholder="${k.exam ? "Schreib deine Antwort wie in der Prüfung." : "Stichworte tippen oder im Kopf antworten."}">${esc(prev)}</textarea>
+    <textarea id="mine" placeholder="${k.exam && !D?.course?.noExam ? "Schreib deine Antwort wie in der Prüfung." : "Stichworte tippen oder im Kopf antworten."}">${esc(prev)}</textarea>
     <div class="grow"></div><div style="margin-top:12px"><button class="btn" data-reveal>Antwort aufdecken</button>${skipBtn()}</div></div>`;
 }
 const skipBtn = () => `<button class="skip" data-skip>Überspringen, zählt nicht</button>`;
@@ -979,7 +983,7 @@ function renderArrive() {
   const caseId = r.items[0]?.cs?.id;
   endRun();
   history.replaceState(null, "", "#/angekommen");
-  const head = r.introCh ? "Einführung geschafft" : r.boss ? (bossWon ? "Boss besiegt" : "Knapp daneben") : r.kind === "pfexam" ? "Simulation fertig" : r.kind === "exam" ? "Probeprüfung fertig" : r.kind === "blitz" ? `${r.right} richtig` : "Angekommen";
+  const head = r.introCh ? "Einführung geschafft" : r.boss ? (bossWon ? "Boss besiegt" : "Knapp daneben") : r.kind === "pfexam" ? "Simulation fertig" : r.kind === "exam" ? (D?.course?.noExam ? "Reflexion fertig" : "Probeprüfung fertig") : r.kind === "blitz" ? `${r.right} richtig` : "Angekommen";
   const again = r.introCh ? `<button class="btn" data-ch-run="${r.introCh}">Kapitel weiter üben</button>` : oneLf ? `<button class="btn" data-go="${oneLf}">Zur Frage${r.items[0].type !== "open" && canStage(r.items[0].leit) && stageOf(r.items[0].leit) >= +r.items[0].type.slice(-1) ? ", nächste Stufe" : ""}</button>` : caseId ? `<button class="btn" data-go="#/faelle/fall/${caseId}">Zur Akte</button>` : r.boss ? (bossWon ? `<button class="btn" data-go="#/${D.course.id}/stoff/${r.boss}">Zum Kapitel</button>` : `<button class="btn" data-boss="${r.boss}">Nochmal antreten</button>`)
     : r.kind === "plan" ? `<button class="btn" data-plan="${D.course.id}">Weiter nach Plan</button>` : `<button class="btn" data-run="${r.kind === "mix" ? "mix" : r.kind === "pfexam" ? "pfexam" : r.kind === "blitz" ? "blitz" : "5"}">Noch eine Runde</button>`;
   main.innerHTML = `<div class="pad arrive"><h1>${head}</h1>
@@ -1000,7 +1004,7 @@ function renderArrive() {
   if (!sober) celebrate();
 }
 
-/* ---------- Prüfungsmodus (Recht): Aufbau wie die echte Prüfung, frei springen und markieren, Plus- und Minuspunkte ---------- */
+/* ---------- Prüfungsmodus (Recht, WSRE nur mit geschlossenen Fragen): Aufbau wie die echte Prüfung, frei springen und markieren, Plus- und Minuspunkte ---------- */
 let PX = null;
 const PX_TYPES = ["mc", "tf", "multi"];
 function startPx() {
@@ -1056,7 +1060,7 @@ function renderPx() {
 function pxSubmit() {
   if (PX.phase !== "run") return;
   clearInterval(PX.timer); PX.phase = "self"; PX.used = Date.now() - PX.start;
-  renderPxSelf();
+  PX.qs.some(q => q.kind === "o") ? renderPxSelf() : pxResult();
 }
 function renderPxSelf() {
   const ex = D.course.exam, os = PX.qs.filter(q => q.kind === "o");
@@ -1085,11 +1089,11 @@ function pxResult() {
   const wrong = cs.filter(q => q.s < 1);
   const mine = q => q.k.type === "tf" ? (q.tf === null ? "keine Antwort" : q.tf ? "Stimmt" : "Falsch") : q.sel.size ? [...q.sel].map(i => q.opts[i]).join(" · ") : "keine Antwort";
   PX.phase = "done";
-  main.innerHTML = `<div class="pad arrive"><h1>Prüfungsmodus fertig</h1>
-    <div class="score"><div><b>${pct} %</b><span>${fmt(tot)} von ${ex.total} Punkten</span></div><div><b>${fmt(cPts)}</b><span>von ${ex.total - ex.openPts} geschlossen</span></div><div><b>${fmt(oPts)}</b><span>von ${ex.openPts} offen</span></div><div><b>+${gain}</b><span>XP</span></div></div>
-    <p class="small" style="margin-top:10px">Zeit: ${clock(PX.used)} von ${ex.minutes}:00.${S.pxLog.filter(x => x.c === D.course.id).length > 1 ? ` Bisher: ${S.pxLog.filter(x => x.c === D.course.id).map(x => x.p + " %").join(", ")}.` : ""} Die Punkte je geschlossener Frage (${fmt(per)}) sind eine Annahme, genannt wurden nur die ${ex.openPts} Punkte für die offenen Fragen.</p>
+  main.innerHTML = `<div class="pad arrive"><h1>${PX.timeout ? "Zeit abgelaufen" : "Prüfungsmodus fertig"}</h1>
+    <div class="score"><div><b>${pct} %</b><span>${fmt(tot)} von ${ex.total} Punkten</span></div>${os.length ? `<div><b>${fmt(cPts)}</b><span>von ${ex.total - ex.openPts} geschlossen</span></div><div><b>${fmt(oPts)}</b><span>von ${ex.openPts} offen</span></div>` : `<div><b>${cs.length - wrong.length}/${cs.length}</b><span>ganz richtig</span></div>`}<div><b>+${gain}</b><span>XP</span></div></div>
+    <p class="small" style="margin-top:10px">Zeit: ${clock(PX.used)} von ${ex.minutes}:00.${S.pxLog.filter(x => x.c === D.course.id).length > 1 ? ` Bisher: ${S.pxLog.filter(x => x.c === D.course.id).map(x => x.p + " %").join(", ")}.` : ""} ${os.length ? `Die Punkte je geschlossener Frage (${fmt(per)}) sind eine Annahme, genannt wurden nur die ${ex.openPts} Punkte für die offenen Fragen.` : "Anzahl, Zeit und Punkte sind Annahmen, die Unterlagen nennen nur das Format Multiple Choice."}</p>
     <section class="review"><h2>Nach Themenblock</h2><ul class="pxblocks">${blocks.map(([n, s, c]) => `<li><span>${esc(n)}</span><b>${fmt(s)} / ${c}</b></li>`).join("")}${os.map(q => `<li><span>Offen: ${esc(q.l.q.replace(/^Topf \d: /, "").slice(0, 70))}…</span><b>${Math.round(q.s * 100)} %</b></li>`).join("")}</ul></section>
-    <section class="review"><h2>${wrong.length ? "Nicht ganz richtig" : "Alle geschlossenen Fragen richtig!"}</h2>
+    <section class="review"><h2>${wrong.length ? "Nicht ganz richtig" : os.length ? "Alle geschlossenen Fragen richtig!" : "Alle Fragen richtig!"}</h2>
       <div class="reading">${wrong.map(q => `<div class="item"><h3>${esc(q.k.q)}</h3><p class="small">Deine Antwort: ${esc(mine(q))}${q.s > 0 ? ` (${Math.round(q.s * 100)} % der Punkte)` : ""}</p><p><b>${esc(rightText(q.k))}</b></p><p class="small">${esc(q.k.why)}</p>${chips(q.k.src)}</div>`).join("")}</div></section>
     <div style="margin-top:22px"><button class="btn" data-px-start>Noch einmal</button><button class="btn ghost" data-px-leave>Zurück</button></div></div>`;
   clearInterval(PX.timer); document.body.classList.remove("running");
@@ -1151,7 +1155,8 @@ function viewLf() {
   main.innerHTML = `<div class="pad"><h1 class="h1">${id === "geschichte" ? "Stempelkarte" : esc(D.course.openNamePl)}</h1>${lfTabs()}
     <p class="lead">${esc(lead)}</p>
     <div class="stamps">${D.leitfragen.map(l => { const s = lfScore(l.n), d = stamped(l.n); return `<button class="field ${d ? "done" : ""}" data-go="#/${id}/lf/${l.n}" aria-label="${esc(openName())} ${l.n}, ${s} Prozent"><i style="height:${s}%"></i><span>${l.n}</span></button>`; }).join("")}</div>
-    <div class="pcta"><button class="btn" data-run="exam">${id === "geschichte" ? "Probeprüfung starten" : "Probelauf starten"}</button></div>
+    <div class="pcta">${D.course.exam ? `<button class="btn" data-px-start>Prüfungsmodus: ${D.course.exam.n} Fragen, ${D.course.exam.minutes} Min.</button>` : ""}<button class="btn ${D.course.exam ? "ghost" : ""}" data-run="exam">${id === "geschichte" ? "Probeprüfung starten" : D.course.noExam ? "5 zufällige Fragen beantworten" : D.course.exam ? "Probelauf nur offene Fragen" : "Probelauf starten"}</button></div>
+    ${D.course.exam ? `<p class="small" style="margin-top:6px">${esc(D.course.exam.info)}${S.pxBest?.[id] !== undefined ? ` Bestes Ergebnis: ${S.pxBest[id]} %.` : ""}</p>` : ""}
     ${D.course.upcoming ? `<p class="small" style="margin-top:10px">${esc(D.course.upcoming)}</p>` : ""}
     <ol class="lflist">${D.leitfragen.map(l => { const h = l.group && l.group !== lastGroup ? `<li class="group">${esc(l.group)}</li>` : ""; lastGroup = l.group; return h + lfRow(l); }).join("")}</ol></div>`;
 }
@@ -1322,11 +1327,11 @@ function viewMe() {
     <section class="section"><h2>Lehrveranstaltungen</h2><div class="ranks">${ACTIVE().map(id => { const c = DATA[id], r = rank(c), xp = S.cx[id] || 0; return `<div class="rank"><b>${esc(id === "geschichte" ? "Geschichte" : c.course.name)}</b><span class="small">${r ? esc(r.name) + ", " : ""}${xp} XP${r?.next ? `, nächster Rang bei ${r.next[0]}` : ""}</span>${r ? `<div class="progress"><i style="width:${r.pct * 100}%"></i></div>` : ""}</div>`; }).join("")}</div></section>
     <section class="section"><h2>Abzeichen</h2><p class="small">Jedes Abzeichen hat Stufen von Bronze bis Platin.</p><div class="badges">${BADGES.map(b => badgeCard(b, tierOf(b))).join("")}</div></section>
     <section class="section"><h2>Prüfungstermine</h2>
-      ${ACTIVE().filter(id => id !== "faelle").map(id => { const c = DATA[id], ex = c.course.exams || [], cur = daysToExam(c); return `<div class="exam-row"><b>${esc(c.course.short || "Geschichte")}</b>${ex.length ? `<div class="field-row">${ex.map(e => `<button class="btn small ${cur?.id === e.id ? "" : "ghost"}" data-exam2="${id}:${e.id}">${esc(e.label)}, ${e.date.slice(8)}.${e.date.slice(5, 7)}.</button>`).join("")}</div>` : `<form class="field-row" data-exam-form data-c="${id}"><input name="d" type="date" value="${esc(S.exDate[id] || "")}" aria-label="Prüfungstermin ${esc(c.course.short)}"><button class="btn small ghost">Speichern</button></form>`}</div>`; }).join("")}
-      <p class="small" style="margin-top:6px">ORBE-Termin bitte selbst eintragen. SoPol-Termin laut Semesterplan, Geschichte laut Einführungsfolie. Bei Geschichte kommt die schriftliche Reflexion mit mindestens 3500 Zeichen dazu.</p></section>
+      ${ACTIVE().filter(id => id !== "faelle" && !DATA[id].course.noExam).map(id => { const c = DATA[id], ex = c.course.exams || [], cur = daysToExam(c); return `<div class="exam-row"><b>${esc(c.course.short || "Geschichte")}</b>${ex.length ? `<div class="field-row">${ex.map(e => `<button class="btn small ${cur?.id === e.id ? "" : "ghost"}" data-exam2="${id}:${e.id}">${esc(e.label)}, ${e.date.slice(8)}.${e.date.slice(5, 7)}.</button>`).join("")}</div>` : `<form class="field-row" data-exam-form data-c="${id}"><input name="d" type="date" value="${esc(S.exDate[id] || "")}" aria-label="Prüfungstermin ${esc(c.course.short)}"><button class="btn small ghost">Speichern</button></form>`}</div>`; }).join("")}
+      <p class="small" style="margin-top:6px">ORBE-Termin bitte selbst eintragen. SoPol-Termin laut Semesterplan, Geschichte laut Einführungsfolie. Bei Geschichte kommt die schriftliche Reflexion mit mindestens 3500 Zeichen dazu. Beratung hat keine Prüfung.</p></section>
     <section class="section"><h2>Folien</h2>
       ${S.key ? `<p>Folien sind freigeschaltet.</p>` : `<p>Folien sind gesperrt. Gib den Code ein, um sie zu öffnen.</p><form class="field-row" data-unlock-form><input type="text" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Zugangscode" aria-label="Zugangscode"><button class="btn small">Freischalten</button></form><p class="small" data-unlock-msg></p>`}
-      ${S.key ? `<div class="field-row"><button class="btn small ghost" data-offline>${S.offline ? "Folien und Texte neu für offline laden" : "Alle Folien und Texte für offline laden (ca. 130 MB)"}</button></div><div id="dl" hidden><div class="progress"><i style="width:0"></i></div><p class="small" style="margin-top:4px"></p></div>` : ""}
+      ${S.key ? `<div class="field-row"><button class="btn small ghost" data-offline>${S.offline ? "Folien und Texte neu für offline laden" : "Alle Folien und Texte für offline laden (ca. 275 MB)"}</button></div><div id="dl" hidden><div class="progress"><i style="width:0"></i></div><p class="small" style="margin-top:4px"></p></div>` : ""}
     </section>
     <section class="section"><h2>Sicherung</h2>
       <p class="small">Dein Fortschritt liegt nur in diesem Browser. Wird der Browserspeicher gelöscht, ist er weg. Speichere ab und zu eine Datei, etwa in deine Cloud, und lade sie auf einem anderen Gerät oder nach einem Reset wieder. ${S.lastBackup ? `Letzte Sicherung: ${S.lastBackup.slice(8)}.${S.lastBackup.slice(5, 7)}.${S.lastBackup.slice(0, 4)}.` : "Noch keine Sicherung gespeichert."}</p>

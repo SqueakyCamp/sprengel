@@ -78,4 +78,43 @@ FIGS = {
       COL("Sozial\u00addemokratisch", text="Umfassende, steuerfinanzierte Sozialleistungen, hohe Dekommodifizierung und umfassende Solidarität.", src=[("s2",19)], cells=["umfassend, steuerfinanziert", "hoch", "Schweden, Dänemark"]),
     ]),
   ],
+  "wsre": [
+    dict(id="fig-zitat", ch="wr9", title="Direkt oder indirekt zitieren", lead="Beide brauchen einen Beleg mit Seitenzahl. Tippe auf eine Spalte.", kind="compare", rows=["Wortlaut", "Beleg"], cols=[
+      COL("Direktes Zitat", text="Das direkte Zitat übernimmt den Wortlaut in Anführungszeichen. Der Kurzbeleg steht ohne „vgl.“.", src=[("vz",4),("vz",5)], cells=["wörtlich, in Anführungszeichen", "ohne „vgl.“, mit Seite"]),
+      COL("Indirektes Zitat", text="Das indirekte Zitat gibt den Inhalt in eigenen Worten wieder. Der Kurzbeleg beginnt mit „vgl.“ und nennt ebenfalls die Seite.", src=[("vz",6)], cells=["eigene Worte", "mit „vgl.“ und Seite"], tag="hi"),
+    ]),
+  ],
+  "beratung": [
+    dict(id="fig-calm", ch="bt7", title="CALM: Stufe für Stufe beruhigen", lead="Begonnen wird unten bei Contact. Tippe auf eine Stufe.", kind="pyramid", nodes=[
+      N("Make a decision", "Ganz oben steht das Entscheiden. Oft ist diese Stufe gar nicht nötig, weil schon vorher wieder Kooperation möglich ist.", [("be",3)], sub="entscheiden"),
+      N("Look ahead", "Rolle und Beziehung klären, dann planen und benennen, wie es weitergeht.", [("be",3)], sub="Rollenklärung und Planen"),
+      N("Appoint", "Emotionen verstehen und verbalisieren und Angriffe tolerieren, statt sie persönlich zu nehmen.", [("be",3)], sub="Emotionen verstehen"),
+      N("Contact", "Entspannung durch Körpersprache und Mimik, Fehler eingestehen, schwierige Situationen anerkennen und Zusammenhänge erklären.", [("be",3)], sub="hier beginnen", tag="hi"),
+    ]),
+    dict(id="fig-reflekt", ch="bt4", title="Drei reflektierende Fertigkeiten", lead="Sie greifen wenig ein und unterscheiden sich darin, wie viel sie aufnehmen. Tippe auf eine Spalte.", kind="compare", rows=["Umfang", "Worte"], cols=[
+      COL("Wieder\u00adholen", text="Ein betontes Wort oder ein kurzer Satz der Klient*in wird zurückgegeben. Das lädt zum Weitererzählen ein, wirkt aber gestelzt, wenn man es übertreibt.", src=[("bc",1),("bc",2)], cells=["ein Wort, ein kurzer Satz", "die der Klient*in"]),
+      COL("Para\u00adphrasieren", text="Die Kernbotschaft wird in eigenen Worten wiedergegeben, vorläufig und ohne Bewertung.", src=[("bc",2),("bc",4)], cells=["eine Kernbotschaft", "die eigenen"]),
+      COL("Zusammen\u00adfassen", text="Mehrere wichtige Aspekte werden geordnet, etwa am Ende einer Sitzung, zu Beginn der nächsten oder um einen Schwerpunkt zu bilden.", src=[("bc",4),("bc",5)], cells=["ein ganzer Gesprächsteil", "die eigenen, geordnet"]),
+    ]),
+    dict(id="fig-phasen", ch="bt13", title="Schwierige Gespräche im Vergleich", lead="Drei Gespräche nach Widulle, von oben nach unten gelesen. Tippe auf eine Station.", kind="lanes", cols=[
+      COL("Erst\u00adgespräch", [
+        N("Rahmen klären", "Kontakt herstellen, Person und Institution vorstellen, Vertraulichkeit und Anlass klären.", [("ke",6),("ke",7)]),
+        N("Klären", "Explorieren, fokussieren, gemeinsam analysieren und bewerten. Rat gibt es hier noch keinen.", [("ke",8),("ke",9)]),
+        N("Kontrakt", "Das Wichtigste zusammenfassen und klären, ob und mit welchem Auftrag man zusammenarbeitet.", [("ke",9)]),
+        N("Abschied", "Ausblick, nächste Schritte und Verabschiedung.", [("ke",10)]),
+      ]),
+      COL("Schlechte Nachricht", [
+        N("Kontext", "Kein Eisbrecher, aber der Bezug zu früheren Ereignissen wird klargestellt.", [("ks",6)]),
+        N("Mitteilen", "Kurz, klar und ohne Umschweife, ohne etwas zu relativieren.", [("ks",6)]),
+        N("Gefühle", "Betroffenheit, Schmerz und Wut brauchen Platz. Das ist der schwierigste Teil.", [("ks",7)]),
+        N("Abschied", "Weitere Schritte vereinbaren und einen klaren Schlusspunkt setzen, ohne Trost oder Beschwichtigung.", [("ks",7),("ks",8)]),
+      ]),
+      COL("Kritik\u00adgespräch", [
+        N("Anlass", "Die Kritik kurz benennen, die Gesamtsituation würdigen und die eigene Absicht sagen.", [("kk",7)]),
+        N("Kritik", "Verhalten benennen, Positives würdigen, Wünsche oder Forderungen äußern.", [("kk",7)]),
+        N("Austausch", "Die andere Person nimmt Stellung, man bleibt aber bei der Kritik.", [("kk",7)]),
+        N("Vereinbarung", "Veränderungen vereinbaren, Konsequenzen klar machen und das Ergebnis zusammenfassen.", [("kk",8)]),
+      ]),
+    ]),
+  ],
 }

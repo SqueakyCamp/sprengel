@@ -104,3 +104,11 @@ Regeln:
 - Offene Fragen 22 bis 26 (Hausbesuch, Hausbesuch bei Alina Stein, Soziale Diagnostik, Ressourcen von Alina Stein, Ressourcenperspektive). Die Videos zu Alina Stein haben keine Folientexte; nichts aus ihnen erfinden.
 - Folie nennt fünf Bausteine der Ressourcenarbeit nach Kupfer, der Text drei: TRAP, die alte 3-Schritte-Reihung ist entfernt.
 - Mail der Lektorin: nicht prüfungsrelevant sind Attia, Gerull 2014, Pantuček-Eisenbacher (Grundlagen), Heimgartner und die Texte zu den Präsentationen (Pantuček-Eisenbacher 2019, nicht im Bestand); Grunwald/Thiersch nur Kap. 20. Geprüft wird nichts, was nur in Texten steht und in der LV nie vorkam; Folien und Mitschrift reichen. Steht als TRAP „Was aus den Texten geprüft wird“.
+
+## WSRE und Beratung (24.12.2026, über other/Jakob)
+
+- WSRE (`content/wsre.py`, Kurs `wsre`, Prüfung 07.01.2027 laut Jakob, in den gelieferten Folien steht kein Datum): 14 Kapitel, Dokumente `y1` bis `y3` (Folien), `v1` bis `v10` (Video-Transkripte), `vz` (Zitierregeln), `vx` (Exposé). Hub unter „Aktuell“. Format laut Folie nur Multiple Choice am PC; der Prüfungsmodus (30 Fragen in 30 Min., ohne offene Fragen) ist in Anzahl, Zeit und Punkten eine Annahme und sagt das auch.
+- Beratung (`content/beratung.py`, Kurs `beratung`): LV ohne Prüfung, `noExam=True`, `exams=[]`. Hub unter „Weitere Lehrveranstaltungen“. Die App blendet bei `noExam` Termin, Prüfungsplan und Prüfungswörter aus; die Kernfragen heißen „Reflexionsfragen“.
+- Dokumente Beratung: Folien `bg` `be` `bi` `bf` `bm`, Texte `bp` `bc` `br` und Widulle 2022 `ke` `kz` `ka` `ks` `kk` (mit `PAGEOFF`), Scans mit OCR.
+- Das gelieferte PDF „Reflektierende Fertigkeiten - Sue Culley“ enthält in Wahrheit das Lehrbuchkapitel „15 Systemisches Fragen“ (S. 249 bis 279, Doppelseiten): Dokument `bs`, gedreht und zugeschnitten, eigenes Kapitel `bt5`, TRAP dazu. Autor*innen stehen nicht auf dem Scan, darum keine nennen. Der echte Culley-Text ist die Abschrift `bc`.
+- `PAGEOFF` landet beim Lauf von `build_slides.py` als `off` im Manifest: erst eintragen, dann bauen.

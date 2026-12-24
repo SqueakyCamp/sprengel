@@ -547,6 +547,185 @@
    "pages": 13,
    "blank": [],
    "extra": false
+  },
+  "y1": {
+   "name": "WSRE: Folien Einheit 1",
+   "pages": 29,
+   "blank": [],
+   "extra": false
+  },
+  "y2": {
+   "name": "WSRE: Folien Einheit 2 (Recherche)",
+   "pages": 22,
+   "blank": [],
+   "extra": false
+  },
+  "y3": {
+   "name": "WSRE: Folien Einheit 3 (KI)",
+   "pages": 45,
+   "blank": [],
+   "extra": false
+  },
+  "v1": {
+   "name": "WSRE: Transkript Video 1 (Wissenschaftlicher Schreibprozess)",
+   "pages": 3,
+   "blank": [],
+   "extra": false
+  },
+  "v2": {
+   "name": "WSRE: Transkript Video 2 (Themenfindung)",
+   "pages": 2,
+   "blank": [],
+   "extra": false
+  },
+  "v3": {
+   "name": "WSRE: Transkript Video 3 (Fragestellung und Forschungsfrage)",
+   "pages": 2,
+   "blank": [],
+   "extra": false
+  },
+  "v4": {
+   "name": "WSRE: Transkript Video 4 (Literaturrecherche)",
+   "pages": 2,
+   "blank": [],
+   "extra": false
+  },
+  "v5": {
+   "name": "WSRE: Transkript Video 5 (Recherche Sozialwissenschaften)",
+   "pages": 3,
+   "blank": [],
+   "extra": false
+  },
+  "v6": {
+   "name": "WSRE: Transkript Video 6 (Lesen)",
+   "pages": 3,
+   "blank": [],
+   "extra": false
+  },
+  "v7": {
+   "name": "WSRE: Transkript Video 7 (Exposé)",
+   "pages": 2,
+   "blank": [],
+   "extra": false
+  },
+  "v8": {
+   "name": "WSRE: Transkript Video 8 (Schreiben und Zitieren)",
+   "pages": 3,
+   "blank": [],
+   "extra": false
+  },
+  "v9": {
+   "name": "WSRE: Transkript Video 9 (Strukturierung)",
+   "pages": 2,
+   "blank": [],
+   "extra": false
+  },
+  "v10": {
+   "name": "WSRE: Transkript Video 10 (Überarbeitung)",
+   "pages": 2,
+   "blank": [],
+   "extra": false
+  },
+  "vz": {
+   "name": "WSRE: Zitierregeln des Departments (Version 04/2024)",
+   "pages": 11,
+   "blank": [],
+   "extra": false
+  },
+  "vx": {
+   "name": "WSRE: Dokument Exposé",
+   "pages": 2,
+   "blank": [],
+   "extra": false
+  },
+  "bg": {
+   "name": "Beratung: Folien Grundlagen, Setting und Haltung",
+   "pages": 17,
+   "blank": [],
+   "extra": false
+  },
+  "be": {
+   "name": "Beratung: Folien Emotionen adressieren",
+   "pages": 4,
+   "blank": [],
+   "extra": false
+  },
+  "bi": {
+   "name": "Beratung: Folien Informationen vermitteln",
+   "pages": 6,
+   "blank": [],
+   "extra": false
+  },
+  "bf": {
+   "name": "Beratung: Folien Feedback",
+   "pages": 9,
+   "blank": [],
+   "extra": false
+  },
+  "bm": {
+   "name": "Beratung: Folien Motivieren",
+   "pages": 8,
+   "blank": [],
+   "extra": false
+  },
+  "bp": {
+   "name": "Text: Widulle 2012, Gesprächsphasen im Beratungsgespräch",
+   "pages": 4,
+   "blank": [],
+   "extra": false
+  },
+  "bc": {
+   "name": "Text: Culley 2015, Reflektierende Fertigkeiten (Abschrift)",
+   "pages": 8,
+   "blank": [],
+   "extra": false
+  },
+  "br": {
+   "name": "Text: Gold/Weinberg/Rohr, Macht- und Rassismuskritik",
+   "pages": 9,
+   "blank": [],
+   "extra": false
+  },
+  "ke": {
+   "name": "Text: Widulle 2022, Erstgespräch",
+   "pages": 11,
+   "blank": [],
+   "extra": false,
+   "off": 153
+  },
+  "kz": {
+   "name": "Text: Widulle 2022, Zielklärungsgespräch",
+   "pages": 5,
+   "blank": [],
+   "extra": false,
+   "off": 163
+  },
+  "kk": {
+   "name": "Text: Widulle 2022, Kritikgespräch",
+   "pages": 11,
+   "blank": [],
+   "extra": false,
+   "off": 256
+  },
+  "ks": {
+   "name": "Text: Widulle 2022, Schlechte-Nachrichten-Gespräch",
+   "pages": 9,
+   "blank": [],
+   "extra": false,
+   "off": 248
+  },
+  "ka": {
+   "name": "Text: Widulle 2022, Gespräch mit Angehörigen",
+   "pages": 6,
+   "blank": [],
+   "extra": false,
+   "off": 179
+  },
+  "bs": {
+   "name": "Text: Systemisches Fragen (Lehrbuchkapitel 15)",
+   "pages": 16,
+   "blank": [],
+   "extra": false
   }
  }
 }

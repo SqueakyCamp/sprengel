@@ -88,12 +88,44 @@ DOCS = {
   "hne": ("IH_Nestmann2008.pdf", "Text: Nestmann 2008, Ressourcenarbeit", False),
   "hgh": ("IH_Gerull2013.pdf", "Text: Gerull 2013, Hausbesuch", False),
   "hgd": ("IH_Gerull2014.pdf", "Zusatztext (nicht Pflicht): Gerull 2014, Dilemmata und Paradoxien bei Hausbesuchen", True),
+  # WSRE (Irene Messinger) und Beratung, über other/Jakob am 24.12.2026.
+  "y1": ("WSRE_Einheit1.pdf", "WSRE: Folien Einheit 1", False),
+  "y2": ("WSRE_Einheit2.pdf", "WSRE: Folien Einheit 2 (Recherche)", False),
+  "y3": ("WSRE_Einheit3.pdf", "WSRE: Folien Einheit 3 (KI)", False),
+  "v1": ("WSRE_Video1.pdf", "WSRE: Transkript Video 1 (Wissenschaftlicher Schreibprozess)", False),
+  "v2": ("WSRE_Video2.pdf", "WSRE: Transkript Video 2 (Themenfindung)", False),
+  "v3": ("WSRE_Video3.pdf", "WSRE: Transkript Video 3 (Fragestellung und Forschungsfrage)", False),
+  "v4": ("WSRE_Video4.pdf", "WSRE: Transkript Video 4 (Literaturrecherche)", False),
+  "v5": ("WSRE_Video5.pdf", "WSRE: Transkript Video 5 (Recherche Sozialwissenschaften)", False),
+  "v6": ("WSRE_Video6.pdf", "WSRE: Transkript Video 6 (Lesen)", False),
+  "v7": ("WSRE_Video7.pdf", "WSRE: Transkript Video 7 (Exposé)", False),
+  "v8": ("WSRE_Video8.pdf", "WSRE: Transkript Video 8 (Schreiben und Zitieren)", False),
+  "v9": ("WSRE_Video9.pdf", "WSRE: Transkript Video 9 (Strukturierung)", False),
+  "v10": ("WSRE_Video10.pdf", "WSRE: Transkript Video 10 (Überarbeitung)", False),
+  "vz": ("WSRE_Zitierregeln.pdf", "WSRE: Zitierregeln des Departments (Version 04/2024)", False),
+  "vx": ("WSRE_Expose.pdf", "WSRE: Dokument Exposé", False),
+  "bg": ("BER_Grundlagen.pdf", "Beratung: Folien Grundlagen, Setting und Haltung", False),
+  "be": ("BER_Emotionen.pdf", "Beratung: Folien Emotionen adressieren", False),
+  "bi": ("BER_Informationen.pdf", "Beratung: Folien Informationen vermitteln", False),
+  "bf": ("BER_Feedback.pdf", "Beratung: Folien Feedback", False),
+  "bm": ("BER_Motivieren.pdf", "Beratung: Folien Motivieren", False),
+  "bp": ("BER_WidullePhasen.pdf", "Text: Widulle 2012, Gesprächsphasen im Beratungsgespräch", False),
+  "bc": ("BER_Culley.pdf", "Text: Culley 2015, Reflektierende Fertigkeiten (Abschrift)", False),
+  "bs": ("BER_SystemischesFragen.pdf", "Text: Systemisches Fragen (Lehrbuchkapitel 15)", False),
+  "br": ("BER_GoldWeinbergRohr.pdf", "Text: Gold/Weinberg/Rohr, Macht- und Rassismuskritik", False),
+  "ke": ("BER_Erstgespraech.pdf", "Text: Widulle 2022, Erstgespräch", False),
+  "kz": ("BER_Zielklaerung.pdf", "Text: Widulle 2022, Zielklärungsgespräch", False),
+  "kk": ("BER_Kritik.pdf", "Text: Widulle 2022, Kritikgespräch", False),
+  "ks": ("BER_SchlechteNachrichten.pdf", "Text: Widulle 2022, Schlechte-Nachrichten-Gespräch", False),
+  "ka": ("BER_Angehoerige.pdf", "Text: Widulle 2022, Gespräch mit Angehörigen", False),
 }
 OCR = {"zb": "bettinger.ocr.json", "zt": "talos.ocr.json",
        "hmu": "IH_Mueller.ocr.json", "hga": "IH_Galuske.ocr.json", "hwa": "IH_Watzlawick.ocr.json", "hsv": "IH_SchulzvThun.ocr.json",
-       "hhe": "IH_Heimgartner.ocr.json", "hku": "IH_Kupfer2016.ocr.json", "hne": "IH_Nestmann2008.ocr.json", "hgd": "IH_Gerull2014.ocr.json"}
+       "hhe": "IH_Heimgartner.ocr.json", "hku": "IH_Kupfer2016.ocr.json", "hne": "IH_Nestmann2008.ocr.json", "hgd": "IH_Gerull2014.ocr.json",
+       "bs": "BER_SystemischesFragen.ocr.json", "br": "BER_GoldWeinbergRohr.ocr.json", "ke": "BER_Erstgespraech.ocr.json", "kz": "BER_Zielklaerung.ocr.json",
+       "kk": "BER_Kritik.ocr.json", "ks": "BER_SchlechteNachrichten.ocr.json", "ka": "BER_Angehoerige.ocr.json"}
 # Gedruckte Seitenzahl = PDF-Seite + Versatz (nur fuer die Anzeige; Verweise nutzen die PDF-Seite).
-PAGEOFF = {"hpe": 3, "hgt": 302, "hsc": 23, "hsp": 113, "hat": 228, "hfx": 14}
+PAGEOFF = {"hpe": 3, "hgt": 302, "hsc": 23, "hsp": 113, "hat": 228, "hfx": 14, "ke": 153, "kz": 163, "ka": 179, "ks": 248, "kk": 256}
 EXTRA = {k for k, v in DOCS.items() if v[2]}
 # Web-Zusatzquellen: key -> (Titel, URL)
 WEB = {
@@ -201,3 +233,6 @@ FIG[("h2", 11)] = "Beispiele schüttelt den Kopf und verlässt kommentarlos das 
 FIG[("h5", 4)] = "Personalliste Fall Regner Organisation Krisenzentrum Sozialarbeiterin Presented Problem Konflikt von Paul mit seiner Mutter Name Alter Rolle Referenzsystem Kontakt Paul Regner Klient Mutter Hauptmieterin Schwester Vater Ex-Stiefvater Sozialarbeiterin Jugendamt Psychiater Kinder- und Jugendpsychiatrische Klinik Beratungslehrerin Klassenlehrerin Integrationslehrerin Schule Psychologin Hortlehrerin Hort Krisenreinrichtung"
 FIG[("h5", 5)] = "Fallraum Onkel Bruder Kollegin Vater Freundin Nachbar PartnerIn Mutter AMS-Berater Betreuerin Psych SozArb 2 Sozialamt Arzt KlientIn SozArb KlientIn-SozialarbeiterIn-Interaktionssystem Interventionsraum Fallraum"
 FIG[("h7", 5)] = "Anamnese bedeutet, eine Reihe von Fragen zu stellen Was weiß ich genau? (Und was nicht?) Woher und von wem weiß ich das? Wie kam es zu dem, was ich weiß? Welche Geschichte gibt es noch dazu? (Welche ist denkbar?)"
+# WSRE: Bildfolien abgeschrieben.
+FIG[("y2", 16)] = "Die Volltexte der Zeitschriften sind grün frei zugänglich gelb für Angehörige der Hochschule Campus Wien (HCW) freigeschaltet gelb rot nur für einen Teil der erschienenen Jahrgänge zugänglich rot nicht zugänglich"
+FIG[("y3", 14)] = "Hilfsmittelverzeichnis Ausweisen des Einsatzes von KI Transparenzprinzip KI kann nicht den Status eines Autors einnehmen nicht zitierfähig KI basiertes Hilfsmittel Einsatzform Betroffene Teile der Arbeit Bemerkungen DeepL Translator Übersetzung des Abstracts DeepL Write Korrektur der Rechtschreibung Transkription der Interviews"
